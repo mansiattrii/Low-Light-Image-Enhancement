@@ -1,0 +1,212 @@
+seed: 42
+paths:
+  data_root: data/LOL
+  train_subset: our485
+  eval_subset: eval15
+  val_split_file: data/splits/val.txt
+  results_dir: results
+  tuned_params: results/tuned_params.yaml
+  weights: weights/zerodce.pth
+data:
+  val_size: 35
+classical:
+  gamma_grid:
+  - 0.1
+  - 0.15
+  - 0.2
+  - 0.25
+  - 0.3
+  - 0.35
+  - 0.4
+  - 0.45
+  - 0.5
+  - 0.6
+  - 0.7
+  - 0.8
+  - 0.9
+  - 1.0
+  clahe_clip_grid:
+  - 1.0
+  - 2.0
+  - 4.0
+  - 8.0
+  - 16.0
+  - 24.0
+  - 32.0
+  - 48.0
+  - 64.0
+  - 128.0
+  clahe_tile_grid:
+  - 2
+  - 4
+  - 8
+  - 16
+zerodce:
+  arch: dce
+  scale_factor: 1
+  features: 32
+  iterations: 8
+  exposure_level: 0.6
+  exposure_patch: 16
+  spatial_region: 4
+  loss_formulation: official
+  loss_weights:
+    spatial: 1.0
+    exposure: 1.0
+    color: 0.5
+    illumination: 20.0
+  official_loss_weights:
+    spatial: 1.0
+    exposure: 10.0
+    color: 5.0
+    illumination: 200.0
+train:
+  output_dir: checkpoints
+  crop_size: 256
+  batch_size: 8
+  epochs: 200
+  lr: 0.0001
+  weight_decay: 0.0
+  grad_clip_norm: 0.1
+  num_workers: 2
+noise_aware:
+  enhancer:
+    weights: weights/zerodcepp.pth
+    arch: dce++
+    scale_factor: 4
+  denoiser:
+    features: 48
+    depth: 6
+    use_gain: true
+  train:
+    output_dir: checkpoints/noise_aware
+    crop_size: 256
+    batch_size: 8
+    epochs: 100
+    lr: 0.0003
+    gamma_max: 2.0
+    select_by: n2n
+    num_workers: 2
+inference:
+  max_side: 2048
+  max_upload_mb: 20
+  denoise:
+    sigma_color: 1.0
+    sigma_space: 2
+evaluation:
+  timing_warmup: 1
+  timing_repeats: 3
+  zerodce_run_dir: checkpoints/zerodce_official
+  zerodce_variants:
+    zerodce_paper:
+      weights: weights/zerodce_paper.pth
+      settings: E=0.6, paper loss equations and weights
+      run_dir: checkpoints/zerodce_e060
+    zerodce_paper_e045:
+      weights: weights/zerodce_e045.pth
+      settings: 'E=0.45, paper loss equations (ablation: mean brightness of training
+        references)'
+      run_dir: checkpoints/zerodce_e045
+    zerodce_bilateral:
+      weights: weights/zerodce.pth
+      post_filter: bilateral
+      settings: Zero-DCE, then bilateral filter (fixed-filter baseline)
+    zerodcepp:
+      weights: weights/zerodcepp.pth
+      arch: dce++
+      scale_factor: 1
+      settings: Zero-DCE++, full-resolution curves
+      run_dir: checkpoints/zerodcepp
+    zerodcepp_s4:
+      weights: weights/zerodcepp.pth
+      arch: dce++
+      scale_factor: 4
+      settings: Zero-DCE++, curves estimated at 1/4 resolution
+    zerodce_n2n_nogain:
+      weights: weights/zerodce.pth
+      denoiser: weights/denoiser_nogain.pth
+      settings: Zero-DCE + N2N denoiser without gain map (ablation)
+      run_dir: checkpoints/noise_aware_nogain
+    zerodce_noise_aware:
+      weights: weights/zerodce.pth
+      denoiser: weights/denoiser.pth
+      settings: Zero-DCE + gain-conditioned N2N denoiser (proposed)
+      run_dir: checkpoints/noise_aware
+    zerodcepp_noise_aware:
+      weights: weights/zerodcepp.pth
+      arch: dce++
+      scale_factor: 4
+      denoiser: weights/denoiser_pp.pth
+      settings: Zero-DCE++ (1/4) + gain-conditioned N2N denoiser (proposed, fast)
+      run_dir: checkpoints/noise_aware_pp
+  figure_images:
+  - 1.png
+  - 111.png
+  - 23.png
+  - 748.png
+benchmark:
+  results_dir: results/benchmark
+  max_side: 1200
+  datasets:
+    lolv2_real:
+      label: LOL-v2 Real_captured test (100 pairs)
+      low: data/LOL-v2/Real_captured/Test/Low
+      high: data/LOL-v2/Real_captured/Test/Normal
+    lolv2_synthetic:
+      label: LOL-v2 Synthetic test (100 pairs)
+      low: data/LOL-v2/Synthetic/Test/Low
+      high: data/LOL-v2/Synthetic/Test/Normal
+    dicm:
+      label: DICM (69 photos)
+      images: data/unpaired/DICM
+    lime:
+      label: LIME (10 photos)
+      images: data/unpaired/LIME
+    mef:
+      label: MEF (17 photos)
+      images: data/unpaired/MEF
+    npe:
+      label: NPE (8 photos)
+      images: data/unpaired/NPE
+denoise:
+  results_dir: results/denoise
+  nlm_h_grid:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 7
+  - 10
+  - 15
+  - 20
+  - 25
+  - 30
+  - 40
+  nlm_template_window: 7
+  nlm_search_window: 21
+  bilateral_sigma_color_grid:
+  - 0.005
+  - 0.01
+  - 0.02
+  - 0.05
+  - 0.1
+  - 0.2
+  - 0.3
+  - 0.5
+  - 1.0
+  bilateral_sigma_space_grid:
+  - 2
+  - 4
+  - 8
+  figure_images:
+  - 55.png
+  - 1.png
+  figure_crop: 96
+run:
+  epochs: 100
+  device: cuda
+  enhancer:
+    weights: weights/zerodcepp.pth
+    arch: dce++
+    scale_factor: 4

@@ -1,0 +1,48 @@
+﻿.\.venv\Scripts\python.exe : 
+At line:1 char:316
++ ... 0=Get-Date; .\.venv\Scripts\python.exe -u -m src.evaluate --split val ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading images:   0%|          | 0/35 [00:00<?, ?it/s]
+Loading images:  31%|███▏      | 11/35 [00:00<00:00, 99.20it/s]
+Loading images:  66%|██████▌   | 23/35 [00:00<00:00, 104.66it/s]
+Loading images:  97%|█████████▋| 34/35 [00:00<00:00, 104.67it/s]
+Loading images: 100%|██████████| 35/35 [00:00<00:00, 104.81it/s]
+Skipping zerodcepp_noise_aware: weights/denoiser_pp.pth not found
+C:\Projects\Low-Light-Image-Enhancement\.venv\Lib\site-packages\torchvision\models\_utils.py:207: UserWarning: The 
+parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+C:\Projects\Low-Light-Image-Enhancement\.venv\Lib\site-packages\torchvision\models\_utils.py:222: UserWarning: 
+Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. 
+The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use 
+`weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+
+Evaluating:   0%|          | 0/12 [00:00<?, ?it/s]
+Evaluating:   8%|▊         | 1/12 [00:08<01:38,  8.94s/it]
+Evaluating:  17%|█▋        | 2/12 [00:18<01:33,  9.36s/it]
+Evaluating:  25%|██▌       | 3/12 [00:27<01:24,  9.33s/it]
+Evaluating:  33%|███▎      | 4/12 [00:37<01:15,  9.38s/it]
+Evaluating:  42%|████▏     | 5/12 [01:10<02:05, 17.95s/it]
+Evaluating:  50%|█████     | 6/12 [01:43<02:18, 23.12s/it]
+Evaluating:  58%|█████▊    | 7/12 [02:16<02:11, 26.35s/it]
+Evaluating:  67%|██████▋   | 8/12 [02:48<01:52, 28.22s/it]
+Evaluating:  75%|███████▌  | 9/12 [03:29<01:36, 32.15s/it]
+Evaluating:  83%|████████▎ | 10/12 [03:40<00:51, 25.60s/it]
+Evaluating:  92%|█████████▏| 11/12 [04:34<00:34, 34.24s/it]
+Evaluating: 100%|██████████| 12/12 [05:28<00:00, 40.19s/it]
+Evaluating: 100%|██████████| 12/12 [05:28<00:00, 27.35s/it]
+input (no enhancement)   PSNR   7.22  SSIM 0.134  brightness 0.044      0.0 ms
+gamma                    PSNR  16.39  SSIM 0.552  brightness 0.391      7.5 ms
+hist_eq                  PSNR  15.28  SSIM 0.388  brightness 0.506      4.4 ms
+clahe                    PSNR  15.50  SSIM 0.386  brightness 0.433      5.1 ms
+zerodce                  PSNR  16.08  SSIM 0.427  brightness 0.433    208.7 ms
+zerodce_paper            PSNR  15.49  SSIM 0.441  brightness 0.403    209.8 ms
+zerodce_paper_e045       PSNR  14.65  SSIM 0.380  brightness 0.382    209.6 ms
+zerodce_bilateral        PSNR  17.36  SSIM 0.733  brightness 0.433    214.8 ms
+zerodcepp                PSNR  15.66  SSIM 0.449  brightness 0.355    270.6 ms
+zerodcepp_s4             PSNR  15.53  SSIM 0.447  brightness 0.351     12.5 ms
+zerodce_n2n_nogain       PSNR  16.31  SSIM 0.450  brightness 0.442    382.1 ms
+zerodce_noise_aware      PSNR  16.45  SSIM 0.458  brightness 0.430    383.6 ms

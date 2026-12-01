@@ -1,0 +1,41 @@
+﻿.\.venv\Scripts\python.exe : 
+At line:1 char:604
++ ... ast.pth ='; .\.venv\Scripts\python.exe -u -m src.evaluate --config re ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Loading images:   0%|          | 0/15 [00:00<?, ?it/s]
+Loading images:  80%|████████  | 12/15 [00:00<00:00, 108.55it/s]
+Loading images: 100%|██████████| 15/15 [00:00<00:00, 105.47it/s]
+C:\Projects\Low-Light-Image-Enhancement\.venv\Lib\site-packages\torchvision\models\_utils.py:207: UserWarning: The 
+parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+C:\Projects\Low-Light-Image-Enhancement\.venv\Lib\site-packages\torchvision\models\_utils.py:222: UserWarning: 
+Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. 
+The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use 
+`weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+
+Evaluating:   0%|          | 0/10 [00:00<?, ?it/s]
+Evaluating:  10%|█         | 1/10 [00:03<00:35,  3.93s/it]
+Evaluating:  20%|██        | 2/10 [00:08<00:32,  4.12s/it]
+Evaluating:  30%|███       | 3/10 [00:12<00:28,  4.13s/it]
+Evaluating:  40%|████      | 4/10 [00:16<00:24,  4.13s/it]
+Evaluating:  50%|█████     | 5/10 [00:30<00:39,  7.81s/it]
+Evaluating:  60%|██████    | 6/10 [00:44<00:39,  9.82s/it]
+Evaluating:  70%|███████   | 7/10 [00:49<00:24,  8.21s/it]
+Evaluating:  80%|████████  | 8/10 [01:13<00:26, 13.14s/it]
+Evaluating:  90%|█████████ | 9/10 [01:36<00:16, 16.40s/it]
+Evaluating: 100%|██████████| 10/10 [01:50<00:00, 15.61s/it]
+Evaluating: 100%|██████████| 10/10 [01:50<00:00, 11.05s/it]
+input (no enhancement)   PSNR   7.77  SSIM 0.195  brightness 0.059      0.0 ms
+gamma                    PSNR  16.87  SSIM 0.634  brightness 0.437      7.4 ms
+hist_eq                  PSNR  14.24  SSIM 0.419  brightness 0.512      4.4 ms
+clahe                    PSNR  14.20  SSIM 0.392  brightness 0.467      5.1 ms
+zerodce                  PSNR  16.88  SSIM 0.525  brightness 0.506    188.9 ms
+zerodce_bilateral        PSNR  17.82  SSIM 0.745  brightness 0.506    197.2 ms
+zerodcepp_s4             PSNR  18.46  SSIM 0.558  brightness 0.434     12.2 ms
+zerodce_n2n_nogain_last  PSNR  17.87  SSIM 0.763  brightness 0.506    384.7 ms
+zerodce_noise_aware_last PSNR  17.91  SSIM 0.765  brightness 0.505    383.2 ms
+zerodcepp_noise_aware_last PSNR  19.24  SSIM 0.771  brightness 0.434    184.7 ms

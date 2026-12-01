@@ -1,0 +1,15 @@
+﻿Skipping zerodcepp_noise_aware: weights/denoiser_pp.pth not found
+Skipping zerodcepp_noise_aware: weights/denoiser_pp.pth not found
+Worst for gamma: 55.png (11.79 dB)
+Worst for hist_eq: 179.png (9.14 dB)
+Worst for clahe: 179.png (9.42 dB)
+Worst for zerodce: 179.png (9.48 dB)
+Worst for zerodce_paper: 179.png (8.75 dB)
+Worst for zerodce_paper_e045: 55.png (11.22 dB)
+Worst for zerodce_bilateral: 179.png (9.55 dB)
+Worst for zerodcepp: 179.png (10.65 dB)
+Worst for zerodcepp_s4: 179.png (10.75 dB)
+Worst for zerodce_n2n_nogain: 179.png (9.23 dB)
+Worst for zerodce_noise_aware: 179.png (9.58 dB)
+Saved checkpoint comparison figure
+Figures saved to results\figures; training logs copied for: ['zerodce', 'zerodce_paper', 'zerodce_paper_e045', 'zerodcepp', 'zerodce_n2n_nogain', 'zerodce_noise_aware', 'zerodcepp_noise_aware']
