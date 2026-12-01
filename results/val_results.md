@@ -7,19 +7,21 @@
 - Noise σ: estimated noise in 8-bit levels from the finest Haar diagonal detail, no reference needed; the references average 1.42. Values far below the references mean lost texture.
 - Time: wall-clock time of the enhancement call only (no file I/O), fastest of 3 runs per image after a warm-up call, averaged over images.
 - Machine: Intel64 Family 6 Model 141 Stepping 1, GenuineIntel, Windows, 8 PyTorch threads; GPU: NVIDIA GeForce RTX 3060 Laptop GPU. Python 3.11.9, PyTorch 2.14.1+cu130, OpenCV 5.0.0, scikit-image 0.26.0
-- Generated: 2026-12-01 by `python -m src.evaluate`
+- Generated: 2026-12-02 by `python -m src.evaluate`
 
 | Method | Settings | PSNR (dB) ↑ | SSIM ↑ | GT-mean PSNR ↑ | GT-mean SSIM ↑ | LPIPS ↓ | Noise σ | Brightness | CPU ms / image | GPU ms / image | Learned params |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | input (no enhancement) | - | 7.22 ± 1.96 | 0.134 ± 0.093 | 16.75 | 0.376 | 0.645 | 1.48 | 0.044 | 0.0 | – | 0 |
-| gamma | gamma=0.25 | 16.39 ± 3.45 | 0.552 ± 0.149 | 18.94 | 0.536 | 0.540 | 6.07 | 0.391 | 7.5 | – | 0 |
-| hist_eq | luma (YCrCb) | 15.28 ± 2.24 | 0.388 ± 0.135 | 18.23 | 0.431 | 0.651 | 14.90 | 0.506 | 4.4 | – | 0 |
-| clahe | clip=32.0, tile=2 | 15.50 ± 2.32 | 0.386 ± 0.097 | 17.49 | 0.397 | 0.668 | 14.43 | 0.433 | 5.1 | – | 0 |
-| zerodce | E=0.6, official-code loss formulas and weights | 16.08 ± 3.85 | 0.427 ± 0.154 | 18.67 | 0.437 | 0.543 | 13.13 | 0.433 | 208.7 | 11.0 | 79,416 |
-| zerodce_paper | E=0.6, paper loss equations and weights | 15.49 ± 4.43 | 0.441 ± 0.157 | 18.51 | 0.445 | 0.523 | 11.09 | 0.403 | 209.8 | 10.9 | 79,416 |
-| zerodce_paper_e045 | E=0.45, paper loss equations (ablation: mean brightness of training references) | 14.65 ± 2.44 | 0.380 ± 0.149 | 15.48 | 0.357 | 0.628 | 14.33 | 0.382 | 209.6 | 10.9 | 79,416 |
-| zerodce_bilateral | Zero-DCE, then bilateral filter (fixed-filter baseline) | 17.36 ± 4.71 | 0.733 ± 0.096 | 21.02 | 0.752 | 0.399 | 0.76 | 0.433 | 214.8 | – | 79,416 |
-| zerodcepp | Zero-DCE++, full-resolution curves | 15.66 ± 5.03 | 0.449 ± 0.164 | 18.74 | 0.438 | 0.498 | 9.92 | 0.355 | 270.6 | 11.3 | 10,561 |
-| zerodcepp_s4 | Zero-DCE++, curves estimated at 1/4 resolution | 15.53 ± 4.92 | 0.447 ± 0.163 | 18.57 | 0.435 | 0.499 | 9.86 | 0.351 | 12.5 | 5.3 | 10,561 |
-| zerodce_n2n_nogain | Zero-DCE + N2N denoiser without gain map (ablation) | 16.31 ± 3.93 | 0.450 ± 0.150 | 19.31 | 0.461 | 0.430 | 11.66 | 0.442 | 382.1 | 25.9 | 165,195 |
-| zerodce_noise_aware | Zero-DCE + gain-conditioned N2N denoiser (proposed) | 16.45 ± 4.11 | 0.458 ± 0.153 | 19.21 | 0.463 | 0.473 | 10.57 | 0.430 | 383.6 | 26.0 | 166,491 |
+| gamma | gamma=0.25 | 16.39 ± 3.45 | 0.552 ± 0.149 | 18.94 | 0.536 | 0.540 | 6.07 | 0.391 | 9.5 | – | 0 |
+| hist_eq | luma (YCrCb) | 15.28 ± 2.24 | 0.388 ± 0.135 | 18.23 | 0.431 | 0.651 | 14.90 | 0.506 | 5.0 | – | 0 |
+| clahe | clip=32.0, tile=2 | 15.50 ± 2.32 | 0.386 ± 0.097 | 17.49 | 0.397 | 0.668 | 14.43 | 0.433 | 5.8 | – | 0 |
+| zerodce | E=0.6, official-code loss formulas and weights | 16.08 ± 3.85 | 0.427 ± 0.154 | 18.67 | 0.437 | 0.543 | 13.13 | 0.433 | 238.6 | 12.3 | 79,416 |
+| zerodce_paper | E=0.6, paper loss equations and weights | 15.49 ± 4.43 | 0.441 ± 0.157 | 18.51 | 0.445 | 0.523 | 11.09 | 0.403 | 238.2 | 11.9 | 79,416 |
+| zerodce_paper_e045 | E=0.45, paper loss equations (ablation: mean brightness of training references) | 14.65 ± 2.44 | 0.380 ± 0.149 | 15.48 | 0.357 | 0.628 | 14.33 | 0.382 | 261.0 | 11.9 | 79,416 |
+| zerodce_bilateral | Zero-DCE, then bilateral filter (fixed-filter baseline) | 17.36 ± 4.71 | 0.733 ± 0.096 | 21.02 | 0.752 | 0.399 | 0.76 | 0.433 | 228.2 | – | 79,416 |
+| zerodcepp | Zero-DCE++, full-resolution curves | 15.66 ± 5.03 | 0.449 ± 0.164 | 18.74 | 0.438 | 0.498 | 9.92 | 0.355 | 393.6 | 12.0 | 10,561 |
+| zerodcepp_s4 | Zero-DCE++, curves estimated at 1/4 resolution | 15.53 ± 4.92 | 0.447 ± 0.163 | 18.57 | 0.435 | 0.499 | 9.86 | 0.351 | 13.4 | 3.8 | 10,561 |
+| zerodce_n2n_nogain | Zero-DCE + N2N denoiser without gain map (ablation) | 17.34 ± 4.66 | 0.738 ± 0.102 | 21.02 | 0.751 | 0.284 | 1.79 | 0.434 | 476.6 | 27.5 | 165,195 |
+| zerodce_noise_aware | Zero-DCE + gain-conditioned N2N denoiser (proposed) | 17.34 ± 4.66 | 0.742 ± 0.101 | 21.05 | 0.757 | 0.280 | 1.68 | 0.434 | 449.6 | 27.4 | 166,491 |
+| zerodce_noise_aware_n2nsel | Proposed, checkpoint by full val N2N loss (old rule: epoch 1) | 16.45 ± 4.11 | 0.458 ± 0.153 | 19.21 | 0.463 | 0.473 | 10.57 | 0.430 | 453.8 | 27.6 | 166,491 |
+| zerodcepp_noise_aware | Zero-DCE++ (1/4) + gain-conditioned N2N denoiser (proposed, fast) | 16.17 ± 5.46 | 0.690 ± 0.145 | 20.17 | 0.729 | 0.293 | 1.35 | 0.352 | 225.3 | 20.0 | 97,636 |

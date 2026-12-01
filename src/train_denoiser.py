@@ -43,7 +43,10 @@ from src.noise_aware import (
 from src.train import save_checkpoint, seed_everything, write_history_csv
 from src.zerodce import count_parameters, load_model
 
-SELECTION = ("n2n", "psnr")
+# n2n_rec = lowest validation N2N reconstruction term (default); n2n = full N2N loss with the
+# final gamma, whose regularization term is zero for an identity mapping, so it favours the
+# barely trained first epochs (docs/run_log.md); psnr = validation PSNR (uses references).
+SELECTION = ("n2n_rec", "n2n", "psnr")
 
 
 def enhancer_settings(config: dict[str, Any]) -> dict[str, Any]:
@@ -67,17 +70,19 @@ def validate(
 ) -> dict[str, float]:
     """Neighbor2Neighbor loss (zero-reference) and PSNR/SSIM/noise of the full pipeline.
 
-    The neighbour sampling uses a fixed seed, so the loss is comparable across epochs.
+    ``val_n2n`` is the full loss with ``gamma``; ``val_n2n_rec`` its reconstruction term alone.
+    The neighbour sampling uses a fixed seed, so the losses are comparable across epochs.
     """
     model.eval()
     generator = torch.Generator().manual_seed(seed)
-    losses, psnrs, ssims, sigmas = [], [], [], []
+    losses, recs, psnrs, ssims, sigmas = [], [], [], [], []
     for low, high in images:
         x = to_tensor(low).unsqueeze(0).to(device)
         enhanced, gain = model.enhance_and_gain(x)
         gain_in = gain if model.denoiser.use_gain else None
-        loss, _ = neighbor2neighbor_loss(model.denoiser, enhanced, gain_in, gamma, generator)
+        loss, terms = neighbor2neighbor_loss(model.denoiser, enhanced, gain_in, gamma, generator)
         losses.append(loss.item())
+        recs.append(terms["reconstruction"])
         output = model.denoiser(enhanced, gain_in).clamp(0, 1)
         output = output.squeeze(0).permute(1, 2, 0).cpu().numpy()
         p, s = psnr_ssim(output, high)
@@ -86,6 +91,7 @@ def validate(
         sigmas.append(noise_sigma(output))
     return {
         "val_n2n": float(np.mean(losses)),
+        "val_n2n_rec": float(np.mean(recs)),
         "val_psnr": float(np.mean(psnrs)),
         "val_ssim": float(np.mean(ssims)),
         "val_noise_sigma": float(np.mean(sigmas)),
@@ -134,7 +140,7 @@ def train_denoiser(
     num_workers = tcfg["num_workers"] if num_workers is None else num_workers
     dev = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
     seed = config["seed"]
-    selection = tcfg.get("select_by", "n2n")
+    selection = tcfg.get("select_by", "n2n_rec")
     if selection not in SELECTION:
         raise ValueError(f"select_by must be one of {SELECTION}, got {selection!r}")
     enhancer_cfg = enhancer_settings(config)
@@ -237,7 +243,11 @@ def train_denoiser(
         }
         history.append(record)
 
-        score = record["val_n2n"] if selection == "n2n" else -record["val_psnr"]
+        score = {
+            "n2n_rec": record["val_n2n_rec"],
+            "n2n": record["val_n2n"],
+            "psnr": -record["val_psnr"],
+        }[selection]
         is_best = score < best_score
         if is_best:
             best_score = score
@@ -263,7 +273,8 @@ def train_denoiser(
 
         print(
             f"Epoch {epoch:3d} | train {record['train_loss']:.5f} | "
-            f"val N2N {record['val_n2n']:.5f} | PSNR {record['val_psnr']:.2f} | "
+            f"val N2N {record['val_n2n']:.5f} (rec {record['val_n2n_rec']:.5f}) | "
+            f"PSNR {record['val_psnr']:.2f} | "
             f"SSIM {record['val_ssim']:.3f} | noise {record['val_noise_sigma']:.2f} | "
             f"{record['seconds']:.0f}s" + ("  *best*" if is_best else "")
         )

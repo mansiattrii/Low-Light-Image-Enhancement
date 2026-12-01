@@ -82,7 +82,7 @@ noise_aware:
     epochs: 100
     lr: 0.0003
     gamma_max: 2.0
-    select_by: n2n
+    select_by: n2n_rec
     num_workers: 2
 inference:
   max_side: 2048

@@ -1,46 +1,55 @@
 # Run log
 
-## Summary (2026-12-01)
+## Summary (updated 2026-12-02)
 
-**What ran.** Setup → E1, E2, E3 completed; E4 stopped early; E5 evaluation and figures; E6 not
-run. Durations are wall-clock on the RTX 3060 Laptop GPU:
+**What ran.** Everything planned except the unpaired cross-dataset sets and the optional E7.
+Times are wall-clock on the RTX 3060 Laptop GPU.
 
-| Run | Status | Time | Selected checkpoint |
-|---|---|---|---|
-| E1 Zero-DCE++ (`weights/zerodcepp.pth`) | done, no NaN | 28.3 min (200 epochs, ~8 s each) | epoch 5 (best val PSNR 15.66) |
-| E2 gain denoiser (`weights/denoiser.pth`) | done, no NaN | 17.3 min (100 epochs, ~10 s each) | **epoch 1** (lowest val N2N) |
-| E3 no-gain denoiser (`weights/denoiser_nogain.pth`) | done, no NaN | 16.8 min | **epoch 1** |
-| E4 gain denoiser on Zero-DCE++ | **stopped at epoch 78/100** (PC low on memory) | ~12 min | not copied |
-| E5 `evaluate`, `evaluate --split val`, `figures` | done | 2.6 + 5.6 + 0.6 min | |
-| E6 `benchmark` | not run: no benchmark data in `data/` | | |
+| Run | Result | Time |
+|---|---|---|
+| E1 Zero-DCE++ (`weights/zerodcepp.pth`) | done; best val PSNR at epoch 5 of 200 | 28.3 min |
+| E2/E3/E4, first rule (full val N2N loss) | done (E4 needed one resume); **every run selected epoch 1** | 17.3 / 16.8 / ~16.5 min |
+| Selection rule replaced by the val N2N reconstruction term (code + test) | 131 tests pass, ruff clean | |
+| E2r/E3r/E4r retrained (`weights/denoiser.pth`, `denoiser_nogain.pth`, `denoiser_pp.pth`) | selected epochs 30 / 37 / 24, no NaN | 17.6 / 17.2 / ~16.7 min |
+| E5 evaluate eval15 + val, figures | done | 4.2 + 8.6 + 0.8 min |
+| E6 benchmark on LOL-v2 Real + Synthetic (100 pairs each) | done | 20.5 min |
 
-**Key numbers (eval15, 15 images).**
-- Zero-DCE: 16.88 dB / SSIM 0.525 / LPIPS 0.389 / noise σ 9.88.
-- Bilateral: 17.82 / 0.745 / 0.334 / 0.58.
-- Proposed (prescribed epoch 1): 17.24 / 0.554 / 0.330 / 8.19.
-- No-gain (epoch 1): 16.90 / 0.540 / 0.312 / 8.93.
-- Zero-DCE++ at 1/4 scale: 18.46 / 0.558 / 0.343, 11.8 ms CPU vs 194.8 ms for Zero-DCE.
-- Diagnostic, epoch-100 proposed: 17.91 / 0.765 / **0.196** / 2.16 (references 1.88).
+**Key numbers** (eval15: PSNR / SSIM / LPIPS / noise σ; the references' noise σ is 1.88):
 
-**Hypotheses** (full write-up in RESEARCH.md, "Results"):
-- **H1**: not supported as prescribed, because the selected denoiser is untrained. The post-hoc
-  epoch-100 diagnostic supports it: PSNR on par (+0.09 dB), better SSIM, and LPIPS better on
-  15 of 15 images.
-- **H2**: not supported. The gain map's effect is tiny, and on the darkest images it goes the
-  wrong way.
-- **H3**: speed supported (16.5× on the CPU, 1.9× on the GPU at 1/4 scale). Quality was not lower
-  on eval15 (it was higher), but it was lower on the validation split.
-- **H4**: not tested.
+| Method | PSNR | SSIM | LPIPS | Noise σ |
+|---|---|---|---|---|
+| Zero-DCE | 16.88 | 0.525 | 0.389 | 9.88 |
+| Bilateral | 17.82 | 0.745 | 0.334 | 0.58 |
+| **Proposed** | 17.86 | 0.767 | 0.209 | 1.41 |
+| No-gain | 17.89 | 0.764 | 0.209 | 1.48 |
+| Old-rule proposed | 17.24 | 0.554 | 0.330 | 8.19 |
+| Zero-DCE++ (1/4 scale) | 18.46 | 0.558 | 0.343 | – |
+| **Zero-DCE++ + denoiser** | 19.23 | 0.767 | 0.208 | 1.20 |
 
-**Problems.**
-1. **The reference-free N2N checkpoint selection picks epoch 1 in every denoiser run.** This is
-   the main issue to fix before the report; see the E2 entry.
-2. E4 was stopped by Claude Code's low-memory safeguard and not resumed. To finish it, rerun
-   the E4 command; it resumes from `checkpoints/noise_aware_pp/last.pth`.
-3. Smart App Control blocked the README's cu132 torch wheel; I used torch 2.14.1+cu130.
-   Smart App Control is unchanged.
-4. Zero-DCE++ selection by validation PSNR chose epoch 5 of 200.
-5. LOL was not on the PC; I downloaded it from the official page.
+Zero-DCE++ at 1/4 scale runs in 17.5 ms on the CPU vs 285.5 ms for Zero-DCE (16×).
+
+On LOL-v2 Real, the proposed model vs the bilateral filter is 15.83 vs 15.88 dB, with LPIPS
+0.243 vs 0.414 (better on 100/100 images).
+
+**Hypotheses:**
+- **H1: supported.** Same PSNR as the bilateral filter, LPIPS better on every image of eval15
+  and of both LOL-v2 sets, noise near the references' level.
+- **H2: not supported.** The gain map changes PSNR by −0.02 to −0.05 dB, including on the
+  darkest images.
+- **H3: supported.** About 16× faster on the CPU and 2–3× on the GPU, with equal or better
+  quality on eval15 and LOL-v2. The val split is the exception, and the checkpoint is from epoch 5.
+- **H4: supported on LOL-v2.** Unpaired sets not tested.
+
+**Problems:**
+1. The original reference-free selection chose epoch 1 in every run; it is fixed with the new
+   rule, but the new rule was adopted after seeing the old one fail.
+2. Claude Code's low-memory safeguard stopped background training twice (E4, E4r); both runs
+   were resumed from `last.pth`.
+3. Smart App Control blocked the README's cu132 torch wheel, so torch 2.14.1+cu130 was used.
+   Smart App Control was not changed.
+4. Windows PowerShell 5.1 wrote UTF-16 logs once; they were recovered.
+5. Git had no identity configured; commits use this repo's existing author name and email,
+   passed per commit.
 
 <!-- end of summary -->
 
@@ -130,3 +139,43 @@ run. Durations are wall-clock on the RTX 3060 Laptop GPU:
 - Final checks: `pytest -q` 130 passed, `ruff check .` clean (`logs/final_*.log`).
 - Committed: weights/zerodcepp.pth, weights/denoiser.pth, weights/denoiser_nogain.pth, results/,
   RESEARCH.md, docs/ (this log and the plan), logs/. Not committed: data/, checkpoints/, .venv/.
+
+### 2026-12-02: follow-up ("do it": finish E4, replace the selection rule, add LOL-v2)
+
+- **E4 finished.** I resumed the original command from `checkpoints/noise_aware_pp/last.pth`
+  (epoch 79 → 100, 4.2 min; 896 s of training in total, no NaN). As expected, the old rule chose
+  epoch 1. Saved as `weights/denoiser_pp_n2nsel.pth`. I renamed the old E2/E3 weights to
+  `weights/denoiser_n2nsel.pth` and `weights/denoiser_nogain_n2nsel.pth`.
+- **New selection rule, decided before retraining:** lowest validation N2N reconstruction term
+  (`select_by: n2n_rec`, now the default in config.yaml and in `src/train_denoiser.py`).
+  `validate` now also reports `val_n2n_rec`. The old `n2n` and `psnr` rules are still options.
+  Test-first: `test_train_denoiser_selects_by_reconstruction_term` failed ("select_by must be
+  one of ('n2n', 'psnr')"), then passed. Full suite 131 passed; ruff check and format clean. No
+  hyperparameter changed.
+- **Retraining E2r/E3r/E4r** (`scripts/run_rec_selection.ps1`, output `checkpoints/*_rec`).
+  Selected epochs: 30, 37 and 24; validation PSNR at those epochs is 17.34 / 17.34 / 16.17
+  (within 0.03 dB of each run's best); val noise σ 1.68 / 1.80 / 1.35. No NaN. Training time:
+  1,021 / 994 / 959 s (17.6 / 17.2 / ~16 min wall). Claude Code's low-memory safeguard stopped the
+  background chain again, after E4r's epoch 97. Since you had asked for these runs to finish, I
+  resumed E4r in the foreground (epochs 98–100, 0.7 min). Weights were copied and checked
+  identical to `checkpoints/*_rec/denoiser.pth`.
+- **Log encoding:** `powershell -File` (Windows PowerShell 5.1) appended UTF-16 to the
+  E2r/E3r/E4r logs. My first conversion attempt garbled them, and I then recovered them to clean
+  ASCII. All 100 epoch lines per run are present and spot-checked against `history.csv`. The
+  tqdm progress bars were dropped from these three logs, and one merged line in E4r was split.
+  The script now writes UTF-8.
+- **LOL-v2** from the authors' Google Drive link in https://github.com/flyywh/CVPR-2020-Semi-Low-Light
+  (file id `1dzuLCk9_gE2bFF222n3-7GVUlSVHpMYC`, 1,046,491,030 bytes). The layout matches
+  config.yaml. I extracted only the Test PNGs: Real_captured and Synthetic, 100 Low/Normal pairs
+  each. `data/` stays untracked. The unpaired sets (DICM/LIME/MEF/NPE) were not downloaded.
+- config.yaml evaluation variants: the `run_dir`s now point at the `_rec` runs, and I added
+  `zerodce_noise_aware_n2nsel` (old rule) as a selection-rule ablation row.
+- **E5 rerun:** eval15 4.2 min, val 8.6 min, figures 0.8 min, all exit 0. The base methods'
+  PSNR/SSIM are unchanged. CPU timings are about 1.45× slower than on 12-01 across all methods
+  (busier PC).
+- **E6:** `python -m src.benchmark --datasets lolv2_real lolv2_synthetic`, 20.5 min, exit 0
+  (`logs/benchmark.log`, `results/benchmark/`). It ran in the background while I waited in
+  the foreground, to avoid the idle low-memory stop.
+- RESEARCH.md: Results rewritten for the new rule (H1–H4), the method text and E7 updated, and
+  the commands for the `_rec` runs added. `results/diagnostic_last_epoch/` (from 12-01) is
+  kept as is.

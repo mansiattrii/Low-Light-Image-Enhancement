@@ -116,6 +116,19 @@ def test_train_denoiser_writes_outputs_and_resumes(
     assert resumed[:2] == history
 
 
+def test_train_denoiser_selects_by_reconstruction_term(tiny_config: dict[str, Any]) -> None:
+    config = copy.deepcopy(tiny_config)
+    config["noise_aware"]["train"]["select_by"] = "n2n_rec"
+    out = Path(config["noise_aware"]["train"]["output_dir"])
+    history = train_denoiser(config, epochs=3, device="cpu")
+    for h in history:
+        assert np.isfinite(h["val_n2n_rec"])
+        # The full N2N loss adds gamma * regularization (>= 0) to the reconstruction term.
+        assert h["val_n2n_rec"] <= h["val_n2n"] + 1e-9
+    best_epoch = min(history, key=lambda h: h["val_n2n_rec"])["epoch"]
+    assert torch.load(out / "best.pth", weights_only=True)["epoch"] == best_epoch
+
+
 def test_train_denoiser_rejects_unknown_selection(tiny_config: dict[str, Any]) -> None:
     config = copy.deepcopy(tiny_config)
     config["noise_aware"]["train"]["select_by"] = "ssim"

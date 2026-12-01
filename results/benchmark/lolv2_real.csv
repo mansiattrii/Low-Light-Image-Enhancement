@@ -1,0 +1,14 @@
+method,settings,psnr_mean,psnr_std,ssim_mean,ssim_std,psnr_gt_mean,ssim_gt_mean,lpips_mean,noise_sigma_mean,brightness_mean,cpu_ms_mean,gpu_ms_mean,learned_params
+gamma,gamma=0.25,17.5655,2.5155,0.6234,0.1108,20.8733,0.6459,0.4265,6.6146,0.4263,8.4822,,0
+hist_eq,luma (YCrCb),12.9819,2.4664,0.4177,0.1352,19.7075,0.5431,0.5507,15.1174,0.5193,5.1805,,0
+clahe,"clip=32.0, tile=2",14.9603,2.7613,0.4270,0.1144,18.7852,0.5070,0.5558,15.2335,0.4500,6.0610,,0
+zerodce,"E=0.6, official-code loss formulas and weights",14.7980,3.0656,0.4767,0.1230,20.6031,0.5697,0.4271,13.3673,0.4852,259.5124,12.8946,79416
+zerodce_paper,"E=0.6, paper loss equations and weights",14.8448,3.2066,0.4950,0.1152,20.6066,0.5722,0.4046,11.5596,0.4615,298.8677,13.4608,79416
+zerodce_paper_e045,"E=0.45, paper loss equations (ablation: mean brightness of training references)",15.4028,1.5660,0.4593,0.1433,17.4941,0.5008,0.5187,14.1944,0.4183,277.8575,13.1987,79416
+zerodce_bilateral,"Zero-DCE, then bilateral filter (fixed-filter baseline)",15.8760,3.9146,0.7161,0.0834,22.1258,0.7603,0.4138,0.9052,0.4852,291.1139,,79416
+zerodcepp,"Zero-DCE++, full-resolution curves",16.3282,3.1685,0.5243,0.1213,21.0967,0.5684,0.3630,10.7240,0.4085,414.6156,12.7761,10561
+zerodcepp_s4,"Zero-DCE++, curves estimated at 1/4 resolution",16.3372,3.1250,0.5228,0.1205,20.9289,0.5652,0.3630,10.6500,0.4051,15.6737,6.0471,10561
+zerodce_n2n_nogain,Zero-DCE + N2N denoiser without gain map (ablation),15.8510,3.9018,0.7405,0.0661,22.4108,0.8074,0.2413,2.3240,0.4861,515.4079,28.0394,165195
+zerodce_noise_aware,Zero-DCE + gain-conditioned N2N denoiser (proposed),15.8296,3.8918,0.7425,0.0664,22.3772,0.8085,0.2426,2.2037,0.4862,492.1425,28.8831,166491
+zerodce_noise_aware_n2nsel,"Proposed, checkpoint by full val N2N loss (old rule: epoch 1)",15.1569,3.2277,0.4972,0.1203,20.9526,0.5803,0.3698,10.9889,0.4818,495.7544,29.0523,166491
+zerodcepp_noise_aware,"Zero-DCE++ (1/4) + gain-conditioned N2N denoiser (proposed, fast)",17.0223,3.6113,0.7533,0.0816,22.2664,0.7923,0.2398,1.7590,0.4061,238.2503,20.8727,97636

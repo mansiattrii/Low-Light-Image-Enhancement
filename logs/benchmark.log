@@ -1,0 +1,103 @@
+﻿START 12/02/2026 01:27:33
+Skipping dicm: data/unpaired/DICM missing
+Skipping lime: data/unpaired/LIME missing
+Skipping mef: data/unpaired/MEF missing
+Skipping npe: data/unpaired/NPE missing
+.\.venv\Scripts\python.exe : 
+C:\Projects\Low-Light-Image-Enhancement\.venv\Lib\site-packages\torchvision\models\_utils.py:207: UserWarning: The 
+parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+At line:1 char:374
++ ... chmark.log; .\.venv\Scripts\python.exe -u -m src.benchmark --datasets ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Projects\Low...ights' instead.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(
+C:\Projects\Low-Light-Image-Enhancement\.venv\Lib\site-packages\torchvision\models\_utils.py:222: UserWarning: 
+Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. 
+The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use 
+`weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+
+Loading lolv2_real:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading lolv2_real:   8%|▊         | 8/100 [00:00<00:01, 78.95it/s]
+Loading lolv2_real:  16%|█▌        | 16/100 [00:00<00:01, 77.23it/s]
+Loading lolv2_real:  25%|██▌       | 25/100 [00:00<00:00, 81.60it/s]
+Loading lolv2_real:  34%|███▍      | 34/100 [00:00<00:00, 81.70it/s]
+Loading lolv2_real:  43%|████▎     | 43/100 [00:00<00:00, 80.82it/s]
+Loading lolv2_real:  52%|█████▏    | 52/100 [00:00<00:00, 80.20it/s]
+Loading lolv2_real:  61%|██████    | 61/100 [00:00<00:00, 80.07it/s]
+Loading lolv2_real:  70%|███████   | 70/100 [00:00<00:00, 81.21it/s]
+Loading lolv2_real:  79%|███████▉  | 79/100 [00:00<00:00, 80.74it/s]
+Loading lolv2_real:  88%|████████▊ | 88/100 [00:01<00:00, 77.36it/s]
+Loading lolv2_real:  96%|█████████▌| 96/100 [00:01<00:00, 76.41it/s]
+Loading lolv2_real: 100%|██████████| 100/100 [00:01<00:00, 78.79it/s]
+
+Evaluating lolv2_real:   0%|          | 0/13 [00:00<?, ?it/s]
+Evaluating lolv2_real:   8%|▊         | 1/13 [00:30<06:04, 30.34s/it]
+Evaluating lolv2_real:  15%|█▌        | 2/13 [01:00<05:32, 30.19s/it]
+Evaluating lolv2_real:  23%|██▎       | 3/13 [01:30<04:59, 29.97s/it]
+Evaluating lolv2_real:  31%|███       | 4/13 [02:29<06:12, 41.42s/it]
+Evaluating lolv2_real:  38%|███▊      | 5/13 [03:36<06:45, 50.63s/it]
+Evaluating lolv2_real:  46%|████▌     | 6/13 [04:36<06:17, 53.90s/it]
+Evaluating lolv2_real:  54%|█████▍    | 7/13 [05:36<05:36, 56.07s/it]
+Evaluating lolv2_real:  62%|██████▏   | 8/13 [06:52<05:10, 62.15s/it]
+Evaluating lolv2_real:  69%|██████▉   | 9/13 [07:25<03:32, 53.25s/it]
+Evaluating lolv2_real:  77%|███████▋  | 10/13 [08:52<03:10, 63.50s/it]
+Evaluating lolv2_real:  85%|████████▍ | 11/13 [10:16<02:19, 69.91s/it]
+Evaluating lolv2_real:  92%|█████████▏| 12/13 [11:39<01:13, 74.00s/it]
+Evaluating lolv2_real: 100%|██████████| 13/13 [12:35<00:00, 68.54s/it]
+Evaluating lolv2_real: 100%|██████████| 13/13 [12:35<00:00, 58.15s/it]
+lolv2_real       gamma                        PSNR  17.57  SSIM 0.623
+lolv2_real       hist_eq                      PSNR  12.98  SSIM 0.418
+lolv2_real       clahe                        PSNR  14.96  SSIM 0.427
+lolv2_real       zerodce                      PSNR  14.80  SSIM 0.477
+lolv2_real       zerodce_paper                PSNR  14.84  SSIM 0.495
+lolv2_real       zerodce_paper_e045           PSNR  15.40  SSIM 0.459
+lolv2_real       zerodce_bilateral            PSNR  15.88  SSIM 0.716
+lolv2_real       zerodcepp                    PSNR  16.33  SSIM 0.524
+lolv2_real       zerodcepp_s4                 PSNR  16.34  SSIM 0.523
+lolv2_real       zerodce_n2n_nogain           PSNR  15.85  SSIM 0.741
+lolv2_real       zerodce_noise_aware          PSNR  15.83  SSIM 0.743
+lolv2_real       zerodce_noise_aware_n2nsel   PSNR  15.16  SSIM 0.497
+lolv2_real       zerodcepp_noise_aware        PSNR  17.02  SSIM 0.753
+
+Loading lolv2_synthetic:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading lolv2_synthetic:  12%|█▏        | 12/100 [00:00<00:00, 116.07it/s]
+Loading lolv2_synthetic:  26%|██▌       | 26/100 [00:00<00:00, 124.21it/s]
+Loading lolv2_synthetic:  39%|███▉      | 39/100 [00:00<00:00, 116.74it/s]
+Loading lolv2_synthetic:  52%|█████▏    | 52/100 [00:00<00:00, 120.71it/s]
+Loading lolv2_synthetic:  65%|██████▌   | 65/100 [00:00<00:00, 121.25it/s]
+Loading lolv2_synthetic:  78%|███████▊  | 78/100 [00:00<00:00, 123.09it/s]
+Loading lolv2_synthetic:  91%|█████████ | 91/100 [00:00<00:00, 119.93it/s]
+Loading lolv2_synthetic: 100%|██████████| 100/100 [00:00<00:00, 121.03it/s]
+
+Evaluating lolv2_synthetic:   0%|          | 0/13 [00:00<?, ?it/s]
+Evaluating lolv2_synthetic:   8%|▊         | 1/13 [00:18<03:45, 18.80s/it]
+Evaluating lolv2_synthetic:  15%|█▌        | 2/13 [00:37<03:27, 18.85s/it]
+Evaluating lolv2_synthetic:  23%|██▎       | 3/13 [00:56<03:08, 18.85s/it]
+Evaluating lolv2_synthetic:  31%|███       | 4/13 [01:31<03:47, 25.32s/it]
+Evaluating lolv2_synthetic:  38%|███▊      | 5/13 [02:06<03:49, 28.74s/it]
+Evaluating lolv2_synthetic:  46%|████▌     | 6/13 [02:41<03:36, 30.86s/it]
+Evaluating lolv2_synthetic:  54%|█████▍    | 7/13 [03:15<03:10, 31.75s/it]
+Evaluating lolv2_synthetic:  62%|██████▏   | 8/13 [03:59<02:58, 35.73s/it]
+Evaluating lolv2_synthetic:  69%|██████▉   | 9/13 [04:19<02:03, 30.95s/it]
+Evaluating lolv2_synthetic:  77%|███████▋  | 10/13 [05:14<01:55, 38.40s/it]
+Evaluating lolv2_synthetic:  85%|████████▍ | 11/13 [06:12<01:28, 44.17s/it]
+Evaluating lolv2_synthetic:  92%|█████████▏| 12/13 [07:05<00:47, 47.08s/it]
+Evaluating lolv2_synthetic: 100%|██████████| 13/13 [07:42<00:00, 43.76s/it]
+Evaluating lolv2_synthetic: 100%|██████████| 13/13 [07:42<00:00, 35.54s/it]
+lolv2_synthetic  gamma                        PSNR  17.48  SSIM 0.801
+lolv2_synthetic  hist_eq                      PSNR  15.73  SSIM 0.740
+lolv2_synthetic  clahe                        PSNR  14.69  SSIM 0.704
+lolv2_synthetic  zerodce                      PSNR  15.31  SSIM 0.787
+lolv2_synthetic  zerodce_paper                PSNR  13.62  SSIM 0.746
+lolv2_synthetic  zerodce_paper_e045           PSNR  17.12  SSIM 0.796
+lolv2_synthetic  zerodce_bilateral            PSNR  15.31  SSIM 0.700
+lolv2_synthetic  zerodcepp                    PSNR  15.32  SSIM 0.792
+lolv2_synthetic  zerodcepp_s4                 PSNR  15.34  SSIM 0.790
+lolv2_synthetic  zerodce_n2n_nogain           PSNR  15.41  SSIM 0.786
+lolv2_synthetic  zerodce_noise_aware          PSNR  15.38  SSIM 0.784
+lolv2_synthetic  zerodce_noise_aware_n2nsel   PSNR  15.52  SSIM 0.783
+lolv2_synthetic  zerodcepp_noise_aware        PSNR  15.35  SSIM 0.766
+END 12/02/2026 01:48:00 exit=0 elapsed_min=20.5

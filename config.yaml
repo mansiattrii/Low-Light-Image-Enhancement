@@ -65,7 +65,8 @@ noise_aware:
     epochs: 100
     lr: 3.0e-4
     gamma_max: 2.0        # Neighbor2Neighbor regularization weight, ramped up linearly
-    select_by: n2n        # n2n = lowest validation N2N loss (no references); psnr = validation PSNR
+    select_by: n2n_rec    # n2n_rec = lowest validation N2N reconstruction term (no references);
+                          # n2n = full N2N loss (picks epoch 1, see docs/run_log.md); psnr = val PSNR
     num_workers: 2
 
 inference:
@@ -110,19 +111,23 @@ evaluation:
       weights: weights/zerodce.pth
       denoiser: weights/denoiser_nogain.pth
       settings: "Zero-DCE + N2N denoiser without gain map (ablation)"
-      run_dir: checkpoints/noise_aware_nogain
+      run_dir: checkpoints/noise_aware_nogain_rec
     zerodce_noise_aware:
       weights: weights/zerodce.pth
       denoiser: weights/denoiser.pth
       settings: "Zero-DCE + gain-conditioned N2N denoiser (proposed)"
-      run_dir: checkpoints/noise_aware
+      run_dir: checkpoints/noise_aware_rec
+    zerodce_noise_aware_n2nsel:     # selection-rule ablation: checkpoint chosen by the full N2N loss
+      weights: weights/zerodce.pth
+      denoiser: weights/denoiser_n2nsel.pth
+      settings: "Proposed, checkpoint by full val N2N loss (old rule: epoch 1)"
     zerodcepp_noise_aware:
       weights: weights/zerodcepp.pth
       arch: dce++
       scale_factor: 4
       denoiser: weights/denoiser_pp.pth
       settings: "Zero-DCE++ (1/4) + gain-conditioned N2N denoiser (proposed, fast)"
-      run_dir: checkpoints/noise_aware_pp
+      run_dir: checkpoints/noise_aware_pp_rec
   figure_images: [1.png, 111.png, 23.png, 748.png]
 
 # Cross-dataset evaluation (python -m src.benchmark). Download the datasets into data/;

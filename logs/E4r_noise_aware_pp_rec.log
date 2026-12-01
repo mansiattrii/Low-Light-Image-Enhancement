@@ -1,0 +1,118 @@
+START 12/02/2026 00:55:04
+Device: cuda | denoiser params: 87,075 | gain conditioning: True | enhancer: dce++ (weights/zerodcepp.pth) | train: 450 | val: 35 | epochs: 100 | select by: n2n_rec
+python.exe :
+At C:\Projects\Low-Light-Image-Enhancement\scripts\run_rec_selection.ps1:16 char:5
++     & $py -u -m src.train_denoiser @($r.args) --output-dir $r.out --d ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++ CategoryInfo          : NotSpecified: (:String) [], RemoteException
++ FullyQualifiedErrorId : NativeCommandError
+Epoch   1 | train 0.00712 | val N2N 0.00737 (rec 0.00660) | PSNR 15.64 | SSIM 0.464 | noise 9.04 | 9s  *best*
+Epoch   2 | train 0.00618 | val N2N 0.00953 (rec 0.00567) | PSNR 15.81 | SSIM 0.496 | noise 7.21 | 9s  *best*
+Epoch   3 | train 0.00583 | val N2N 0.00910 (rec 0.00562) | PSNR 15.81 | SSIM 0.501 | noise 7.11 | 9s  *best*
+Epoch   4 | train 0.00587 | val N2N 0.00939 (rec 0.00557) | PSNR 15.84 | SSIM 0.507 | noise 7.05 | 9s  *best*
+Epoch   5 | train 0.00583 | val N2N 0.00949 (rec 0.00549) | PSNR 15.90 | SSIM 0.516 | noise 6.91 | 9s  *best*
+Epoch   6 | train 0.00584 | val N2N 0.00974 (rec 0.00522) | PSNR 15.93 | SSIM 0.543 | noise 6.06 | 9s  *best*
+Epoch   7 | train 0.00550 | val N2N 0.01008 (rec 0.00499) | PSNR 15.98 | SSIM 0.575 | noise 4.76 | 9s  *best*
+Epoch   8 | train 0.00554 | val N2N 0.00976 (rec 0.00491) | PSNR 16.07 | SSIM 0.595 | noise 4.29 | 10s  *best*
+Epoch   9 | train 0.00555 | val N2N 0.00980 (rec 0.00486) | PSNR 16.03 | SSIM 0.601 | noise 3.95 | 9s  *best*
+Epoch  10 | train 0.00553 | val N2N 0.01024 (rec 0.00477) | PSNR 16.12 | SSIM 0.618 | noise 3.43 | 10s  *best*
+Epoch  11 | train 0.00548 | val N2N 0.01051 (rec 0.00469) | PSNR 16.00 | SSIM 0.624 | noise 2.92 | 10s  *best*
+Epoch  12 | train 0.00560 | val N2N 0.01019 (rec 0.00461) | PSNR 16.10 | SSIM 0.647 | noise 2.57 | 10s  *best*
+Epoch  13 | train 0.00551 | val N2N 0.01017 (rec 0.00455) | PSNR 16.07 | SSIM 0.658 | noise 2.22 | 10s  *best*
+Epoch  14 | train 0.00559 | val N2N 0.01042 (rec 0.00452) | PSNR 16.09 | SSIM 0.668 | noise 1.94 | 9s  *best*
+Epoch  15 | train 0.00562 | val N2N 0.01010 (rec 0.00452) | PSNR 16.17 | SSIM 0.674 | noise 1.84 | 9s
+Epoch  16 | train 0.00562 | val N2N 0.01009 (rec 0.00449) | PSNR 16.17 | SSIM 0.681 | noise 1.66 | 9s  *best*
+Epoch  17 | train 0.00561 | val N2N 0.01023 (rec 0.00448) | PSNR 16.17 | SSIM 0.684 | noise 1.46 | 9s  *best*
+Epoch  18 | train 0.00565 | val N2N 0.00997 (rec 0.00448) | PSNR 16.12 | SSIM 0.680 | noise 1.53 | 10s
+Epoch  19 | train 0.00583 | val N2N 0.01032 (rec 0.00447) | PSNR 16.13 | SSIM 0.684 | noise 1.31 | 11s  *best*
+Epoch  20 | train 0.00567 | val N2N 0.00997 (rec 0.00447) | PSNR 16.16 | SSIM 0.684 | noise 1.45 | 9s
+Epoch  21 | train 0.00577 | val N2N 0.01000 (rec 0.00446) | PSNR 16.12 | SSIM 0.682 | noise 1.43 | 9s  *best*
+Epoch  22 | train 0.00588 | val N2N 0.00971 (rec 0.00448) | PSNR 16.17 | SSIM 0.685 | noise 1.52 | 9s
+Epoch  23 | train 0.00599 | val N2N 0.01020 (rec 0.00445) | PSNR 16.18 | SSIM 0.691 | noise 1.34 | 9s  *best*
+Epoch  24 | train 0.00594 | val N2N 0.01008 (rec 0.00445) | PSNR 16.17 | SSIM 0.690 | noise 1.35 | 9s  *best*
+Epoch  25 | train 0.00610 | val N2N 0.00983 (rec 0.00446) | PSNR 16.15 | SSIM 0.687 | noise 1.48 | 9s
+Epoch  26 | train 0.00600 | val N2N 0.00979 (rec 0.00446) | PSNR 16.14 | SSIM 0.685 | noise 1.44 | 9s
+Epoch  27 | train 0.00608 | val N2N 0.00951 (rec 0.00449) | PSNR 16.19 | SSIM 0.686 | noise 1.60 | 9s
+Epoch  28 | train 0.00620 | val N2N 0.00977 (rec 0.00446) | PSNR 16.11 | SSIM 0.685 | noise 1.41 | 9s
+Epoch  29 | train 0.00605 | val N2N 0.00979 (rec 0.00446) | PSNR 16.16 | SSIM 0.690 | noise 1.41 | 9s
+Epoch  30 | train 0.00623 | val N2N 0.00969 (rec 0.00446) | PSNR 16.14 | SSIM 0.688 | noise 1.43 | 9s
+Epoch  31 | train 0.00620 | val N2N 0.00970 (rec 0.00446) | PSNR 16.08 | SSIM 0.685 | noise 1.39 | 9s
+Epoch  32 | train 0.00626 | val N2N 0.00938 (rec 0.00449) | PSNR 16.16 | SSIM 0.686 | noise 1.67 | 9s
+Epoch  33 | train 0.00623 | val N2N 0.00964 (rec 0.00446) | PSNR 16.16 | SSIM 0.689 | noise 1.47 | 9s
+Epoch  34 | train 0.00647 | val N2N 0.00935 (rec 0.00450) | PSNR 16.15 | SSIM 0.684 | noise 1.63 | 9s
+Epoch  35 | train 0.00640 | val N2N 0.00952 (rec 0.00446) | PSNR 16.12 | SSIM 0.687 | noise 1.48 | 9s
+Epoch  36 | train 0.00654 | val N2N 0.00944 (rec 0.00447) | PSNR 16.16 | SSIM 0.689 | noise 1.55 | 9s
+Epoch  37 | train 0.00655 | val N2N 0.00956 (rec 0.00447) | PSNR 16.11 | SSIM 0.687 | noise 1.45 | 9s
+Epoch  38 | train 0.00653 | val N2N 0.00930 (rec 0.00448) | PSNR 16.12 | SSIM 0.685 | noise 1.62 | 9s
+Epoch  39 | train 0.00670 | val N2N 0.00953 (rec 0.00446) | PSNR 16.15 | SSIM 0.689 | noise 1.43 | 9s
+Epoch  40 | train 0.00661 | val N2N 0.00936 (rec 0.00448) | PSNR 16.09 | SSIM 0.685 | noise 1.58 | 9s
+Epoch  41 | train 0.00663 | val N2N 0.00927 (rec 0.00450) | PSNR 16.11 | SSIM 0.683 | noise 1.64 | 9s
+Epoch  42 | train 0.00666 | val N2N 0.00935 (rec 0.00448) | PSNR 16.07 | SSIM 0.684 | noise 1.57 | 9s
+Epoch  43 | train 0.00676 | val N2N 0.00939 (rec 0.00447) | PSNR 16.13 | SSIM 0.689 | noise 1.55 | 9s
+Epoch  44 | train 0.00675 | val N2N 0.00920 (rec 0.00449) | PSNR 16.18 | SSIM 0.691 | noise 1.68 | 9s
+Epoch  45 | train 0.00678 | val N2N 0.00925 (rec 0.00448) | PSNR 16.13 | SSIM 0.688 | noise 1.64 | 10s
+Epoch  46 | train 0.00687 | val N2N 0.00939 (rec 0.00447) | PSNR 16.15 | SSIM 0.691 | noise 1.58 | 10s
+Epoch  47 | train 0.00677 | val N2N 0.00927 (rec 0.00449) | PSNR 16.11 | SSIM 0.688 | noise 1.65 | 9s
+Epoch  48 | train 0.00691 | val N2N 0.00916 (rec 0.00449) | PSNR 16.13 | SSIM 0.688 | noise 1.66 | 9s
+Epoch  49 | train 0.00688 | val N2N 0.00941 (rec 0.00448) | PSNR 16.19 | SSIM 0.693 | noise 1.58 | 9s
+Epoch  50 | train 0.00694 | val N2N 0.00912 (rec 0.00451) | PSNR 16.14 | SSIM 0.688 | noise 1.75 | 9s
+Epoch  51 | train 0.00703 | val N2N 0.00909 (rec 0.00450) | PSNR 16.12 | SSIM 0.687 | noise 1.71 | 9s
+Epoch  52 | train 0.00707 | val N2N 0.00916 (rec 0.00449) | PSNR 16.11 | SSIM 0.688 | noise 1.70 | 9s
+Epoch  53 | train 0.00714 | val N2N 0.00912 (rec 0.00449) | PSNR 16.12 | SSIM 0.688 | noise 1.70 | 9s
+Epoch  54 | train 0.00708 | val N2N 0.00926 (rec 0.00448) | PSNR 16.13 | SSIM 0.691 | noise 1.60 | 9s
+Epoch  55 | train 0.00700 | val N2N 0.00922 (rec 0.00448) | PSNR 16.12 | SSIM 0.690 | noise 1.64 | 9s
+Epoch  56 | train 0.00725 | val N2N 0.00903 (rec 0.00451) | PSNR 16.13 | SSIM 0.687 | noise 1.76 | 9s
+Epoch  57 | train 0.00714 | val N2N 0.00909 (rec 0.00450) | PSNR 16.12 | SSIM 0.688 | noise 1.73 | 9s
+Epoch  58 | train 0.00720 | val N2N 0.00897 (rec 0.00452) | PSNR 16.13 | SSIM 0.687 | noise 1.83 | 9s
+Epoch  59 | train 0.00732 | val N2N 0.00899 (rec 0.00451) | PSNR 16.11 | SSIM 0.687 | noise 1.80 | 10s
+Epoch  60 | train 0.00731 | val N2N 0.00904 (rec 0.00451) | PSNR 16.09 | SSIM 0.686 | noise 1.76 | 11s
+Epoch  61 | train 0.00740 | val N2N 0.00902 (rec 0.00451) | PSNR 16.12 | SSIM 0.687 | noise 1.82 | 10s
+Epoch  62 | train 0.00726 | val N2N 0.00898 (rec 0.00452) | PSNR 16.16 | SSIM 0.690 | noise 1.83 | 10s
+Epoch  63 | train 0.00745 | val N2N 0.00914 (rec 0.00450) | PSNR 16.14 | SSIM 0.692 | noise 1.75 | 10s
+Epoch  64 | train 0.00755 | val N2N 0.00917 (rec 0.00448) | PSNR 16.15 | SSIM 0.693 | noise 1.67 | 10s
+Epoch  65 | train 0.00743 | val N2N 0.00901 (rec 0.00452) | PSNR 16.12 | SSIM 0.688 | noise 1.78 | 10s
+Epoch  66 | train 0.00740 | val N2N 0.00901 (rec 0.00452) | PSNR 16.13 | SSIM 0.689 | noise 1.83 | 10s
+Epoch  67 | train 0.00751 | val N2N 0.00884 (rec 0.00455) | PSNR 16.14 | SSIM 0.687 | noise 1.96 | 9s
+Epoch  68 | train 0.00761 | val N2N 0.00886 (rec 0.00455) | PSNR 16.14 | SSIM 0.687 | noise 1.94 | 10s
+Epoch  69 | train 0.00762 | val N2N 0.00895 (rec 0.00455) | PSNR 16.14 | SSIM 0.687 | noise 1.87 | 10s
+Epoch  70 | train 0.00758 | val N2N 0.00905 (rec 0.00452) | PSNR 16.14 | SSIM 0.691 | noise 1.77 | 9s
+Epoch  71 | train 0.00759 | val N2N 0.00887 (rec 0.00454) | PSNR 16.11 | SSIM 0.686 | noise 1.88 | 9s
+Epoch  72 | train 0.00784 | val N2N 0.00895 (rec 0.00453) | PSNR 16.10 | SSIM 0.686 | noise 1.86 | 9s
+Epoch  73 | train 0.00774 | val N2N 0.00902 (rec 0.00452) | PSNR 16.15 | SSIM 0.691 | noise 1.84 | 9s
+Epoch  74 | train 0.00784 | val N2N 0.00886 (rec 0.00456) | PSNR 16.11 | SSIM 0.684 | noise 1.94 | 9s
+Epoch  75 | train 0.00765 | val N2N 0.00889 (rec 0.00455) | PSNR 16.11 | SSIM 0.686 | noise 1.94 | 9s
+Epoch  76 | train 0.00776 | val N2N 0.00859 (rec 0.00459) | PSNR 16.12 | SSIM 0.681 | noise 2.14 | 9s
+Epoch  77 | train 0.00793 | val N2N 0.00892 (rec 0.00454) | PSNR 16.16 | SSIM 0.690 | noise 1.92 | 9s
+Epoch  78 | train 0.00786 | val N2N 0.00899 (rec 0.00452) | PSNR 16.13 | SSIM 0.690 | noise 1.83 | 9s
+Epoch  79 | train 0.00775 | val N2N 0.00881 (rec 0.00457) | PSNR 16.13 | SSIM 0.687 | noise 2.02 | 9s
+Epoch  80 | train 0.00801 | val N2N 0.00884 (rec 0.00455) | PSNR 16.08 | SSIM 0.685 | noise 1.93 | 9s
+Epoch  81 | train 0.00784 | val N2N 0.00895 (rec 0.00453) | PSNR 16.11 | SSIM 0.688 | noise 1.87 | 10s
+Epoch  82 | train 0.00803 | val N2N 0.00887 (rec 0.00454) | PSNR 16.13 | SSIM 0.689 | noise 1.94 | 10s
+Epoch  83 | train 0.00788 | val N2N 0.00872 (rec 0.00457) | PSNR 16.10 | SSIM 0.683 | noise 2.04 | 10s
+Epoch  84 | train 0.00796 | val N2N 0.00881 (rec 0.00456) | PSNR 16.13 | SSIM 0.687 | noise 2.00 | 10s
+Epoch  85 | train 0.00810 | val N2N 0.00875 (rec 0.00457) | PSNR 16.12 | SSIM 0.686 | noise 2.03 | 9s
+Epoch  86 | train 0.00808 | val N2N 0.00880 (rec 0.00456) | PSNR 16.12 | SSIM 0.687 | noise 1.99 | 10s
+Epoch  87 | train 0.00822 | val N2N 0.00869 (rec 0.00459) | PSNR 16.09 | SSIM 0.682 | noise 2.10 | 10s
+Epoch  88 | train 0.00823 | val N2N 0.00879 (rec 0.00457) | PSNR 16.13 | SSIM 0.687 | noise 2.04 | 10s
+Epoch  89 | train 0.00824 | val N2N 0.00871 (rec 0.00458) | PSNR 16.10 | SSIM 0.684 | noise 2.06 | 10s
+Epoch  90 | train 0.00825 | val N2N 0.00850 (rec 0.00463) | PSNR 16.10 | SSIM 0.678 | noise 2.27 | 10s
+Epoch  91 | train 0.00830 | val N2N 0.00889 (rec 0.00456) | PSNR 16.11 | SSIM 0.686 | noise 1.99 | 11s
+Epoch  92 | train 0.00832 | val N2N 0.00865 (rec 0.00460) | PSNR 16.13 | SSIM 0.684 | noise 2.16 | 13s
+Epoch  93 | train 0.00829 | val N2N 0.00854 (rec 0.00462) | PSNR 16.11 | SSIM 0.681 | noise 2.24 | 9s
+Epoch  94 | train 0.00826 | val N2N 0.00873 (rec 0.00459) | PSNR 16.11 | SSIM 0.683 | noise 2.13 | 9s
+Epoch  95 | train 0.00837 | val N2N 0.00863 (rec 0.00460) | PSNR 16.12 | SSIM 0.684 | noise 2.13 | 9s
+Epoch  96 | train 0.00849 | val N2N 0.00864 (rec 0.00460) | PSNR 16.10 | SSIM 0.682 | noise 2.14 | 9s
+Epoch  97 | train 0.00839 | val N2N 0.00878 (rec 0.00458) | PSNR 16.12 | SSIM 0.686 | noise 2.10 | 11s
+KILLED by Claude Code (system low on memory) after epoch 97; RESUME START 12/02/2026 01:11:28
+Resumed from checkpoints\noise_aware_pp_rec\last.pth at epoch 98
+Device: cuda | denoiser params: 87,075 | gain conditioning: True | enhancer: dce++ (weights/zerodcepp.pth) | train: 450 | val: 35 | epochs: 100 | select by: n2n_rec
+.\.venv\Scripts\python.exe :
+At line:1 char:486
++ ... 0=Get-Date; .\.venv\Scripts\python.exe -u -m src.train_denoiser --enh ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++ CategoryInfo          : NotSpecified: (:String) [], RemoteException
++ FullyQualifiedErrorId : NativeCommandError
+Epoch  98 | train 0.00838 | val N2N 0.00854 (rec 0.00463) | PSNR 16.12 | SSIM 0.681 | noise 2.26 | 11s
+Epoch  99 | train 0.00855 | val N2N 0.00880 (rec 0.00458) | PSNR 16.12 | SSIM 0.687 | noise 2.09 | 11s
+Epoch 100 | train 0.00854 | val N2N 0.00865 (rec 0.00460) | PSNR 16.10 | SSIM 0.682 | noise 2.17 | 13s
+END 12/02/2026 01:12:13 exit=0 elapsed_min=0.7

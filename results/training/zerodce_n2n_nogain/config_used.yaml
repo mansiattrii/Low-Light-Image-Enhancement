@@ -82,7 +82,7 @@ noise_aware:
     epochs: 100
     lr: 0.0003
     gamma_max: 2.0
-    select_by: n2n
+    select_by: n2n_rec
     num_workers: 2
 inference:
   max_side: 2048
@@ -123,19 +123,23 @@ evaluation:
       weights: weights/zerodce.pth
       denoiser: weights/denoiser_nogain.pth
       settings: Zero-DCE + N2N denoiser without gain map (ablation)
-      run_dir: checkpoints/noise_aware_nogain
+      run_dir: checkpoints/noise_aware_nogain_rec
     zerodce_noise_aware:
       weights: weights/zerodce.pth
       denoiser: weights/denoiser.pth
       settings: Zero-DCE + gain-conditioned N2N denoiser (proposed)
-      run_dir: checkpoints/noise_aware
+      run_dir: checkpoints/noise_aware_rec
+    zerodce_noise_aware_n2nsel:
+      weights: weights/zerodce.pth
+      denoiser: weights/denoiser_n2nsel.pth
+      settings: 'Proposed, checkpoint by full val N2N loss (old rule: epoch 1)'
     zerodcepp_noise_aware:
       weights: weights/zerodcepp.pth
       arch: dce++
       scale_factor: 4
       denoiser: weights/denoiser_pp.pth
       settings: Zero-DCE++ (1/4) + gain-conditioned N2N denoiser (proposed, fast)
-      run_dir: checkpoints/noise_aware_pp
+      run_dir: checkpoints/noise_aware_pp_rec
   figure_images:
   - 1.png
   - 111.png

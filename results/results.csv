@@ -1,13 +1,15 @@
 method,settings,psnr_mean,psnr_std,ssim_mean,ssim_std,psnr_gt_mean,ssim_gt_mean,lpips_mean,noise_sigma_mean,brightness_mean,cpu_ms_mean,gpu_ms_mean,learned_params
-input (no enhancement),-,7.7733,2.6172,0.1952,0.0957,18.7525,0.4930,0.5596,1.4991,0.0594,0.0001,,0
-gamma,gamma=0.25,16.8696,2.8311,0.6344,0.1026,19.5518,0.6471,0.4145,4.5141,0.4369,7.1897,,0
-hist_eq,luma (YCrCb),14.2356,3.1378,0.4194,0.1012,17.2280,0.4784,0.5915,11.4982,0.5123,4.2829,,0
-clahe,"clip=32.0, tile=2",14.1960,1.7706,0.3922,0.0655,16.2930,0.4287,0.6239,12.6184,0.4670,5.0444,,0
-zerodce,"E=0.6, official-code loss formulas and weights",16.8821,3.5494,0.5251,0.1123,20.4711,0.5762,0.3887,9.8848,0.5061,194.8235,11.0566,79416
-zerodce_paper,"E=0.6, paper loss equations and weights",16.6386,3.5935,0.5444,0.1171,20.4904,0.5930,0.3779,8.8063,0.4923,191.9079,10.9700,79416
-zerodce_paper_e045,"E=0.45, paper loss equations (ablation: mean brightness of training references)",14.4667,2.0842,0.4689,0.0927,16.4624,0.4758,0.4828,10.3893,0.4162,209.2550,11.1305,79416
-zerodce_bilateral,"Zero-DCE, then bilateral filter (fixed-filter baseline)",17.8226,4.0636,0.7445,0.0905,21.8099,0.7787,0.3342,0.5818,0.5062,215.2688,,79416
-zerodcepp,"Zero-DCE++, full-resolution curves",18.6039,4.6821,0.5607,0.1181,21.4014,0.5846,0.3424,8.4146,0.4378,277.9234,11.5685,10561
-zerodcepp_s4,"Zero-DCE++, curves estimated at 1/4 resolution",18.4646,4.5286,0.5581,0.1167,21.1499,0.5810,0.3433,8.3485,0.4343,11.8110,5.8590,10561
-zerodce_n2n_nogain,Zero-DCE + N2N denoiser without gain map (ablation),16.9010,3.6296,0.5401,0.1119,20.8901,0.5938,0.3119,8.9294,0.5161,378.1954,26.2689,165195
-zerodce_noise_aware,Zero-DCE + gain-conditioned N2N denoiser (proposed),17.2356,3.7133,0.5545,0.1115,20.8457,0.6013,0.3296,8.1928,0.5028,386.4212,26.1678,166491
+input (no enhancement),-,7.7733,2.6172,0.1952,0.0957,18.7525,0.4930,0.5596,1.4991,0.0594,0.0002,,0
+gamma,gamma=0.25,16.8696,2.8311,0.6344,0.1026,19.5518,0.6471,0.4145,4.5141,0.4369,8.9740,,0
+hist_eq,luma (YCrCb),14.2356,3.1378,0.4194,0.1012,17.2280,0.4784,0.5915,11.4982,0.5123,6.7850,,0
+clahe,"clip=32.0, tile=2",14.1960,1.7706,0.3922,0.0655,16.2930,0.4287,0.6239,12.6184,0.4670,7.0319,,0
+zerodce,"E=0.6, official-code loss formulas and weights",16.8821,3.5494,0.5251,0.1123,20.4711,0.5762,0.3887,9.8848,0.5061,285.4680,15.3711,79416
+zerodce_paper,"E=0.6, paper loss equations and weights",16.6386,3.5935,0.5444,0.1171,20.4904,0.5930,0.3779,8.8063,0.4923,271.7757,14.9016,79416
+zerodce_paper_e045,"E=0.45, paper loss equations (ablation: mean brightness of training references)",14.4667,2.0842,0.4689,0.0927,16.4624,0.4758,0.4828,10.3893,0.4162,268.4452,15.2128,79416
+zerodce_bilateral,"Zero-DCE, then bilateral filter (fixed-filter baseline)",17.8226,4.0636,0.7445,0.0905,21.8099,0.7787,0.3342,0.5818,0.5062,275.0625,,79416
+zerodcepp,"Zero-DCE++, full-resolution curves",18.6039,4.6821,0.5607,0.1181,21.4014,0.5846,0.3424,8.4146,0.4378,410.9705,16.2445,10561
+zerodcepp_s4,"Zero-DCE++, curves estimated at 1/4 resolution",18.4646,4.5286,0.5581,0.1167,21.1499,0.5810,0.3433,8.3485,0.4343,17.4956,5.5317,10561
+zerodce_n2n_nogain,Zero-DCE + N2N denoiser without gain map (ablation),17.8872,4.1497,0.7643,0.0916,22.0429,0.8068,0.2094,1.4795,0.5070,527.1454,29.5350,165195
+zerodce_noise_aware,Zero-DCE + gain-conditioned N2N denoiser (proposed),17.8649,4.1346,0.7672,0.0914,22.0103,0.8090,0.2086,1.4104,0.5071,437.5304,30.5441,166491
+zerodce_noise_aware_n2nsel,"Proposed, checkpoint by full val N2N loss (old rule: epoch 1)",17.2356,3.7133,0.5545,0.1115,20.8457,0.6013,0.3296,8.1928,0.5028,428.4362,29.4753,166491
+zerodcepp_noise_aware,"Zero-DCE++ (1/4) + gain-conditioned N2N denoiser (proposed, fast)",19.2342,5.0132,0.7670,0.1076,22.4274,0.7995,0.2077,1.2043,0.4352,242.1435,25.9245,97636
