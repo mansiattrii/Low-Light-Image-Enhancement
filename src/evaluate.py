@@ -22,11 +22,12 @@ import skimage
 import torch
 from tqdm import tqdm
 
-from src.classical import Enhancer, build_classical_methods, load_tuned_params
+from src.classical import Enhancer, bilateral_denoise, build_classical_methods, load_tuned_params
 from src.config import load_config
 from src.data import ImagePair, list_pairs, load_pair, split_train_val
-from src.metrics import psnr_ssim
-from src.zerodce import count_parameters, enhance_array, load_model
+from src.metrics import LPIPS, noise_sigma, psnr_ssim, psnr_ssim_gt_mean
+from src.noise_aware import load_variant, variant_files
+from src.zerodce import count_parameters, enhance_array
 
 
 @dataclass
@@ -46,6 +47,10 @@ class MethodResult:
     brightness: np.ndarray
     cpu_ms: np.ndarray
     gpu_ms: np.ndarray | None
+    psnr_gt_mean: np.ndarray
+    ssim_gt_mean: np.ndarray
+    noise: np.ndarray
+    lpips: np.ndarray | None = None
 
 
 def zerodce_variants(config: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -56,11 +61,20 @@ def zerodce_variants(config: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return {
         "zerodce": {
             "weights": config["paths"]["weights"],
+            "arch": zcfg.get("arch", "dce"),
             "settings": f"E={zcfg['exposure_level']}, {losses} and weights",
             "run_dir": config["evaluation"].get("zerodce_run_dir", ""),
         },
         **config["evaluation"].get("zerodce_variants", {}),
     }
+
+
+def post_filtered(enhance: Enhancer, name: str, config: dict[str, Any]) -> Enhancer:
+    """Follow ``enhance`` with a fixed filter (``inference.denoise`` settings)."""
+    if name != "bilateral":
+        raise ValueError(f"Unknown post_filter {name!r}; only 'bilateral' is supported")
+    dcfg = config["inference"]["denoise"]
+    return lambda x: bilateral_denoise(enhance(x), dcfg["sigma_color"], dcfg["sigma_space"])
 
 
 def build_methods(config: dict[str, Any]) -> list[Method]:
@@ -85,26 +99,25 @@ def build_methods(config: dict[str, Any]) -> list[Method]:
 
     zcfg = config["zerodce"]
     for name, variant in zerodce_variants(config).items():
-        weights = variant["weights"]
-        if not Path(weights).exists():
-            print(f"Skipping {name}: {weights} not found")
+        missing = [f for f in variant_files(variant) if not Path(f).exists()]
+        if missing:
+            print(f"Skipping {name}: {', '.join(missing)} not found")
             continue
-        model = load_model(weights, "cpu", zcfg["features"], zcfg["iterations"])
+        model = load_variant(variant, zcfg, "cpu")
         gpu_enhance = None
         if torch.cuda.is_available():
-            gpu_model = load_model(weights, "cuda", zcfg["features"], zcfg["iterations"])
+            gpu_model = load_variant(variant, zcfg, "cuda")
 
             def gpu_enhance(x: np.ndarray, m=gpu_model) -> np.ndarray:
                 return enhance_array(m, x, "cuda")
 
+        def enhance(x: np.ndarray, m=model) -> np.ndarray:
+            return enhance_array(m, x)
+
+        if variant.get("post_filter"):
+            enhance, gpu_enhance = post_filtered(enhance, variant["post_filter"], config), None
         methods.append(
-            Method(
-                name,
-                lambda x, m=model: enhance_array(m, x),
-                variant["settings"],
-                count_parameters(model),
-                gpu_enhance,
-            )
+            Method(name, enhance, variant["settings"], count_parameters(model), gpu_enhance)
         )
     return methods
 
@@ -133,18 +146,29 @@ def _time_ms(enhance: Enhancer, image: np.ndarray, repeats: int) -> tuple[np.nda
 
 
 def evaluate_method(
-    method: Method, images: list[tuple[np.ndarray, np.ndarray]], warmup: int, repeats: int = 1
+    method: Method,
+    images: list[tuple[np.ndarray, np.ndarray]],
+    warmup: int,
+    repeats: int = 1,
+    lpips: LPIPS | None = None,
 ) -> MethodResult:
     """Score one method on preloaded image pairs and time it per image (excluding I/O)."""
     for low, _ in images[:warmup]:
         method.enhance(low)
 
     psnr, ssim, brightness, cpu_ms = [], [], [], []
+    psnr_gm, ssim_gm, noise, lpips_values = [], [], [], []
     for low, high in images:
         output, ms = _time_ms(method.enhance, low, repeats)
         p, s = psnr_ssim(output, high)
         psnr.append(p)
         ssim.append(s)
+        p, s = psnr_ssim_gt_mean(output, high)
+        psnr_gm.append(p)
+        ssim_gm.append(s)
+        noise.append(noise_sigma(output))
+        if lpips is not None:
+            lpips_values.append(lpips(output, high))
         brightness.append(float(np.clip(output, 0.0, 1.0).mean()))
         cpu_ms.append(ms)
 
@@ -156,7 +180,16 @@ def evaluate_method(
         gpu_ms = np.array([_time_ms(method.gpu_enhance, low, repeats)[1] for low, _ in images])
 
     return MethodResult(
-        method, np.array(psnr), np.array(ssim), np.array(brightness), np.array(cpu_ms), gpu_ms
+        method,
+        np.array(psnr),
+        np.array(ssim),
+        np.array(brightness),
+        np.array(cpu_ms),
+        gpu_ms,
+        np.array(psnr_gm),
+        np.array(ssim_gm),
+        np.array(noise),
+        np.array(lpips_values) if lpips is not None else None,
     )
 
 
@@ -181,7 +214,20 @@ def write_results(
 
     with open(out_dir / f"{stem}_per_image.csv", "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
-        writer.writerow(["method", "image", "psnr", "ssim", "brightness", "cpu_ms"])
+        writer.writerow(
+            [
+                "method",
+                "image",
+                "psnr",
+                "ssim",
+                "psnr_gt_mean",
+                "ssim_gt_mean",
+                "lpips",
+                "noise_sigma",
+                "brightness",
+                "cpu_ms",
+            ]
+        )
         for r in results:
             for i, pair in enumerate(pairs):
                 writer.writerow(
@@ -190,6 +236,10 @@ def write_results(
                         pair.name,
                         f"{r.psnr[i]:.4f}",
                         f"{r.ssim[i]:.4f}",
+                        f"{r.psnr_gt_mean[i]:.4f}",
+                        f"{r.ssim_gt_mean[i]:.4f}",
+                        "" if r.lpips is None else f"{r.lpips[i]:.4f}",
+                        f"{r.noise[i]:.3f}",
                         f"{r.brightness[i]:.4f}",
                         f"{r.cpu_ms[i]:.2f}",
                     ]
@@ -207,6 +257,10 @@ def write_results(
                 "psnr_std": psnr_s,
                 "ssim_mean": ssim_m,
                 "ssim_std": ssim_s,
+                "psnr_gt_mean": float(r.psnr_gt_mean.mean()),
+                "ssim_gt_mean": float(r.ssim_gt_mean.mean()),
+                "lpips_mean": float(r.lpips.mean()) if r.lpips is not None else None,
+                "noise_sigma_mean": float(r.noise.mean()),
                 "brightness_mean": float(r.brightness.mean()),
                 "cpu_ms_mean": float(r.cpu_ms.mean()),
                 "gpu_ms_mean": float(r.gpu_ms.mean()) if r.gpu_ms is not None else None,
@@ -227,6 +281,7 @@ def write_results(
 
     height, width = images[0][0].shape[:2]
     reference_brightness = float(np.mean([high.mean() for _, high in images]))
+    reference_noise = float(np.mean([noise_sigma(high) for _, high in images]))
     gpu = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "none available"
     lines = [
         f"# Results on {split_label}",
@@ -236,6 +291,12 @@ def write_results(
         "window (sigma 1.5), averaged over channels. Mean ± sample std over images.",
         f"- Brightness: mean output intensity in [0, 1]; the reference images average "
         f"{reference_brightness:.3f}.",
+        "- GT-mean: PSNR/SSIM after scaling each output so its mean brightness matches the "
+        "reference (removes the global brightness difference). LPIPS: AlexNet perceptual "
+        "distance, lower is better (– when the lpips package is not installed).",
+        f"- Noise σ: estimated noise in 8-bit levels from the finest Haar diagonal detail, no "
+        f"reference needed; the references average {reference_noise:.2f}. Values far below "
+        f"the references mean lost texture.",
         f"- Time: wall-clock time of the enhancement call only (no file I/O), fastest of "
         f"{repeats} runs per image after a warm-up call, averaged over images.",
         f"- Machine: {platform.processor() or platform.machine()}, {platform.system()}, "
@@ -244,16 +305,19 @@ def write_results(
         f"scikit-image {skimage.__version__}",
         f"- Generated: {date.today().isoformat()} by `{command}`",
         "",
-        "| Method | Settings | PSNR (dB) ↑ | SSIM ↑ | Brightness | CPU ms / image "
-        "| GPU ms / image | Learned params |",
-        "|---|---|---|---|---|---|---|---|",
+        "| Method | Settings | PSNR (dB) ↑ | SSIM ↑ | GT-mean PSNR ↑ | GT-mean SSIM ↑ "
+        "| LPIPS ↓ | Noise σ | Brightness | CPU ms / image | GPU ms / image | Learned params |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for row in summary:
         gpu_ms = "–" if row["gpu_ms_mean"] is None else f"{row['gpu_ms_mean']:.1f}"
+        lpips_value = "–" if row["lpips_mean"] is None else f"{row['lpips_mean']:.3f}"
         lines.append(
             f"| {row['method']} | {row['settings']} "
             f"| {row['psnr_mean']:.2f} ± {row['psnr_std']:.2f} "
             f"| {row['ssim_mean']:.3f} ± {row['ssim_std']:.3f} "
+            f"| {row['psnr_gt_mean']:.2f} | {row['ssim_gt_mean']:.3f} "
+            f"| {lpips_value} | {row['noise_sigma_mean']:.2f} "
             f"| {row['brightness_mean']:.3f} "
             f"| {row['cpu_ms_mean']:.1f} | {gpu_ms} | {row['learned_params']:,} |"
         )
@@ -269,12 +333,14 @@ def main() -> None:
         default="eval",
         help="'eval' = eval15 test set (final results), 'val' = validation split",
     )
+    parser.add_argument("--no-lpips", action="store_true", help="Skip the LPIPS metric")
     args = parser.parse_args()
 
     config = load_config(args.config)
     pairs = select_pairs(config, args.split)
     images = [load_pair(p) for p in tqdm(pairs, desc="Loading images")]
     methods = build_methods(config)
+    lpips = None if args.no_lpips else LPIPS.create()
 
     with torch.inference_mode():
         results = [
@@ -283,6 +349,7 @@ def main() -> None:
                 images,
                 config["evaluation"]["timing_warmup"],
                 config["evaluation"]["timing_repeats"],
+                lpips,
             )
             for m in tqdm(methods, desc="Evaluating")
         ]

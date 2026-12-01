@@ -30,7 +30,7 @@ from src.config import load_config
 from src.data import list_pairs, load_pair
 from src.evaluate import Method, evaluate_method, select_pairs, write_results
 from src.figures import _show
-from src.metrics import psnr_ssim
+from src.metrics import noise_sigma, psnr_ssim
 from src.zerodce import count_parameters, enhance_array, load_model
 
 FILTERS = ("nlm", "bilateral")
@@ -60,26 +60,6 @@ def compose(enhancer: Enhancer, denoiser: Enhancer, order: str) -> Enhancer:
 
 def pipeline_name(filter_name: str, order: str) -> str:
     return f"zerodce->{filter_name}" if order == "after" else f"{filter_name}->zerodce"
-
-
-def noise_sigma(image: np.ndarray) -> float:
-    """Estimated noise standard deviation of an image in [0, 1], in 8-bit levels.
-
-    Donoho's wavelet estimate: the finest diagonal Haar detail of a smooth image is close to
-    zero, so its spread is mostly noise, and ``median(|d|) / 0.6745`` estimates the noise
-    standard deviation while ignoring the few large values at edges. Averaged over channels.
-    It needs no reference, so it measures noise rather than closeness to the reference;
-    strong texture also counts as "noise", so compare pipelines on the same images.
-    Computed before 8-bit rounding: on very smooth outputs most rounded details are exactly
-    zero, and the median would collapse to 0.
-    """
-    x = np.clip(image, 0.0, 1.0).astype(np.float64) * 255.0
-    h, w = (x.shape[0] // 2) * 2, (x.shape[1] // 2) * 2
-    x = x[:h, :w]
-    # Orthonormal Haar diagonal detail of each 2x2 block: (a - b - c + d) / 2.
-    diagonal = (x[0::2, 0::2] - x[0::2, 1::2] - x[1::2, 0::2] + x[1::2, 1::2]) / 2.0
-    sigmas = np.median(np.abs(diagonal), axis=(0, 1)) / 0.6745
-    return float(sigmas.mean())
 
 
 def _candidates(config: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:

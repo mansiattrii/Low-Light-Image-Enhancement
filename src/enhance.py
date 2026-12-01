@@ -18,17 +18,28 @@ import torch
 from src.classical import Enhancer, bilateral_denoise, build_classical_methods, load_tuned_params
 from src.config import load_config
 from src.data import read_image, write_image
-from src.zerodce import DCENet, enhance_array, load_model
+from src.noise_aware import load_variant, variant_files
+from src.zerodce import enhance_array
 
 METHODS = ("gamma", "hist_eq", "clahe", "zerodce")
 
 
 @lru_cache(maxsize=4)
-def _cached_model(weights: str, features: int, iterations: int) -> DCENet:
-    path = Path(weights)
-    if not path.exists():
-        raise FileNotFoundError(f"Zero-DCE weights not found: {path}")
-    return load_model(path, "cpu", features, iterations)
+def _cached_model(
+    weights: str,
+    features: int,
+    iterations: int,
+    arch: str = "dce",
+    scale_factor: int = 1,
+    denoiser: str = "",
+) -> torch.nn.Module:
+    variant = {"weights": weights, "arch": arch, "scale_factor": scale_factor}
+    if denoiser:
+        variant["denoiser"] = denoiser
+    for file in variant_files(variant):
+        if not Path(file).exists():
+            raise FileNotFoundError(f"Model weights not found: {file}")
+    return load_variant(variant, {"features": features, "iterations": iterations}, "cpu")
 
 
 def get_enhancer(method: str, config: dict[str, Any], weights: str | None = None) -> Enhancer:
@@ -39,7 +50,11 @@ def get_enhancer(method: str, config: dict[str, Any], weights: str | None = None
     if method == "zerodce":
         zcfg = config["zerodce"]
         model = _cached_model(
-            weights or config["paths"]["weights"], zcfg["features"], zcfg["iterations"]
+            weights or config["paths"]["weights"],
+            zcfg["features"],
+            zcfg["iterations"],
+            zcfg.get("arch", "dce"),
+            zcfg.get("scale_factor", 1),
         )
         return lambda image: enhance_array(model, image)
     if method in METHODS:

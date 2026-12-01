@@ -1,0 +1,4 @@
+# Optional extras for the research evaluation (LPIPS, NIQE); not needed by the API or demo.
+-r requirements-dev.txt
+lpips==0.1.4
+pyiqa==0.1.17

@@ -94,6 +94,48 @@ def list_pairs(root: str | Path, subset: str) -> list[ImagePair]:
     return [ImagePair(name, low_files[name], high_files[name]) for name in sorted(low_files)]
 
 
+def _number_key(name: str) -> str | None:
+    """Trailing number of a file stem ("low00690" and "normal00690" -> "690"), if any."""
+    stem = Path(name).stem
+    digits = stem[len(stem.rstrip("0123456789")) :]
+    return str(int(digits)) if digits else None
+
+
+def list_pairs_in_dirs(low_dir: str | Path, high_dir: str | Path) -> list[ImagePair]:
+    """Pair images in two directories by filename, or by trailing number when names differ.
+
+    LOL-v2 names its pairs ``Low/low00690.png`` and ``Normal/normal00690.png``.
+    """
+    low_files, high_files = _image_files(Path(low_dir)), _image_files(Path(high_dir))
+    if not low_files:
+        raise ValueError(f"No images found in {low_dir}")
+    if set(low_files) == set(high_files):
+        return [ImagePair(n, low_files[n], high_files[n]) for n in sorted(low_files)]
+
+    def by_number(files: dict[str, Path]) -> dict[str, Path]:
+        keyed = {_number_key(n): p for n, p in files.items()}
+        if None in keyed or len(keyed) != len(files):
+            raise ValueError(f"Cannot pair files by name or number in {low_dir} and {high_dir}")
+        return keyed
+
+    low_keyed, high_keyed = by_number(low_files), by_number(high_files)
+    unmatched = sorted(set(low_keyed) ^ set(high_keyed))
+    if unmatched:
+        raise ValueError(f"{len(unmatched)} unpaired images in {low_dir} / {high_dir}")
+    return [
+        ImagePair(low_keyed[k].name, low_keyed[k], high_keyed[k])
+        for k in sorted(low_keyed, key=int)
+    ]
+
+
+def list_images(directory: str | Path) -> list[Path]:
+    """All images directly inside ``directory``, sorted by name."""
+    files = list(_image_files(Path(directory)).values())
+    if not files:
+        raise ValueError(f"No images found in {directory}")
+    return files
+
+
 def load_pair(pair: ImagePair) -> tuple[np.ndarray, np.ndarray]:
     """Load a pair as float32 RGB arrays and check that their shapes agree."""
     low, high = read_image(pair.low), read_image(pair.high)

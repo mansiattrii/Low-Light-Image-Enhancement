@@ -1,9 +1,10 @@
-"""Train Zero-DCE on LOL low-light images with zero-reference losses.
+"""Train Zero-DCE or Zero-DCE++ on LOL low-light images with zero-reference losses.
 
 Usage:
     python -m src.train --config config.yaml
     python -m src.train --config config.yaml --data-root /content/data/LOL \
         --output-dir /content/drive/MyDrive/lowlight/checkpoints
+    python -m src.train --arch dce++ --output-dir checkpoints/zerodcepp   # Zero-DCE++
 
 Training resumes automatically from ``<output-dir>/last.pth`` if it exists.
 """
@@ -30,7 +31,7 @@ from src.config import load_config
 from src.data import LowLightCrops, list_pairs, load_pair, split_train_val, to_tensor
 from src.losses import LossWeights, ZeroDCELoss
 from src.metrics import psnr_ssim
-from src.zerodce import DCENet, count_parameters, init_weights
+from src.zerodce import count_parameters, init_weights, model_from_config
 
 LOSS_TERMS = ("spatial", "exposure", "color", "illumination")
 
@@ -65,7 +66,7 @@ def save_checkpoint(path: Path, state: dict[str, Any]) -> None:
 
 @torch.no_grad()
 def validate(
-    model: DCENet,
+    model: torch.nn.Module,
     criterion: ZeroDCELoss,
     images: list[tuple[np.ndarray, np.ndarray]],
     device: torch.device,
@@ -176,7 +177,9 @@ def train(
     val_images = [load_pair(p) for p in val_pairs]
 
     seed_everything(seed)
-    model = DCENet(zcfg["features"], zcfg["iterations"])
+    # Zero-DCE++ is trained at full resolution (scale factor 1), as in the official code;
+    # zerodce.scale_factor only applies at inference.
+    model = model_from_config(zcfg, scale_factor=1)
     init_weights(model)
     model.to(dev)
     criterion = build_criterion(zcfg)
@@ -286,6 +289,9 @@ def main() -> None:
         "--exposure-level", type=float, help="Override zerodce.exposure_level (ablation)"
     )
     parser.add_argument(
+        "--arch", choices=["dce", "dce++"], help="Override zerodce.arch (dce++ = Zero-DCE++)"
+    )
+    parser.add_argument(
         "--loss-formulation",
         choices=["paper", "official"],
         help="Override zerodce.loss_formulation (official = formulas and weights of the code)",
@@ -294,6 +300,8 @@ def main() -> None:
     config = load_config(args.config)
     if args.exposure_level is not None:
         config["zerodce"]["exposure_level"] = args.exposure_level
+    if args.arch is not None:
+        config["zerodce"]["arch"] = args.arch
     if args.loss_formulation is not None:
         config["zerodce"]["loss_formulation"] = args.loss_formulation
     train(

@@ -71,13 +71,22 @@ def analyse(config: dict[str, Any], out_dir: Path) -> list[dict[str, Any]]:
 
     rows = []
     for name, variant in zerodce_variants(config).items():
+        if variant.get("denoiser"):
+            continue  # run_dir holds denoiser checkpoints, compared in noise_aware results
         run_dir = Path(variant.get("run_dir", ""))
         for checkpoint in ("best.pth", "last.pth"):
             path = run_dir / checkpoint
             if not variant.get("run_dir") or not path.exists():
                 continue
             epoch = torch.load(path, map_location="cpu", weights_only=False)["epoch"]
-            model = load_model(path, device, zcfg["features"], zcfg["iterations"])
+            model = load_model(
+                path,
+                device,
+                zcfg["features"],
+                zcfg["iterations"],
+                variant.get("arch", zcfg.get("arch", "dce")),
+                variant.get("scale_factor", zcfg.get("scale_factor", 1)),
+            )
             stats = [image_stats(enhance_array(model, low, device), high) for low, high in images]
             rows.append(
                 {

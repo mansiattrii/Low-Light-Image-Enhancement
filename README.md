@@ -18,6 +18,14 @@ is nothing to upload:
 
 ![Input, every method and the reference on four eval15 images](results/figures/comparison_grid.png)
 
+## Research extension (mini project)
+
+[RESEARCH.md](RESEARCH.md) extends this project into a research question: can a denoiser that
+knows how strongly the curve amplified each pixel's noise, trained without any reference
+image (Neighbor2Neighbor), beat the tuned bilateral filter? It adds Zero-DCE++, an exact
+per-pixel gain map, the gain-conditioned denoiser, GT-mean/LPIPS/NIQE metrics and
+cross-dataset evaluation, with the experiment commands.
+
 ## Run it
 
 Streamlit demo locally (after [Setup](#setup-windows-powershell)):
