@@ -1,4 +1,5 @@
-﻿Worst for gamma: 55.png (11.79 dB)
+﻿START 12/02/2026 03:25:28
+Worst for gamma: 55.png (11.79 dB)
 Worst for hist_eq: 179.png (9.14 dB)
 Worst for clahe: 179.png (9.42 dB)
 Worst for zerodce: 179.png (9.48 dB)
@@ -11,5 +12,12 @@ Worst for zerodce_n2n_nogain: 179.png (9.55 dB)
 Worst for zerodce_noise_aware: 179.png (9.54 dB)
 Worst for zerodce_noise_aware_n2nsel: 179.png (9.58 dB)
 Worst for zerodcepp_noise_aware: 179.png (10.81 dB)
+Worst for sci: 55.png (7.37 dB)
+Worst for ruas: 55.png (8.60 dB)
+Worst for zerodce_last: 179.png (8.03 dB)
+Worst for zerodcepp_last_s4: 179.png (9.19 dB)
+Worst for zerodce_last_noise_aware: 179.png (8.11 dB)
+Worst for zerodcepp_last_noise_aware: 179.png (9.28 dB)
 Saved checkpoint comparison figure
-Figures saved to results\figures; training logs copied for: ['zerodce', 'zerodce_paper', 'zerodce_paper_e045', 'zerodcepp', 'zerodce_n2n_nogain', 'zerodce_noise_aware', 'zerodcepp_noise_aware']
+Figures saved to results\figures; training logs copied for: ['zerodce', 'zerodce_paper', 'zerodce_paper_e045', 'zerodcepp', 'zerodce_n2n_nogain', 'zerodce_noise_aware', 'zerodcepp_noise_aware', 'zerodce_last_noise_aware', 'zerodcepp_last_noise_aware']
+END 12/02/2026 03:26:25 exit=0 elapsed_min=1

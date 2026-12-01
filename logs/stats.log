@@ -1,0 +1,3 @@
+LOL eval15: 44 tests, 17 significant
+LOL-v2 Real_captured test (in-distribution): 44 tests, 38 significant
+LOL-v2 Synthetic test (independent): 44 tests, 32 significant

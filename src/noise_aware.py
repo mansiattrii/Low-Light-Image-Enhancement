@@ -180,6 +180,10 @@ def load_variant(
     (default: the ``zerodce`` config), optional ``denoiser`` (weights path) and
     ``denoiser_strength``.
     """
+    if variant.get("baseline"):
+        from src.baselines import load_baseline
+
+        return load_baseline(variant["baseline"], variant["weights"], device)
     enhancer = load_model(
         variant["weights"],
         device,

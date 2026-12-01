@@ -1,14 +1,14 @@
-﻿START 12/02/2026 01:27:33
+﻿START 12/02/2026 03:26:25
 Skipping dicm: data/unpaired/DICM missing
 Skipping lime: data/unpaired/LIME missing
 Skipping mef: data/unpaired/MEF missing
 Skipping npe: data/unpaired/NPE missing
-.\.venv\Scripts\python.exe : 
-C:\Projects\Low-Light-Image-Enhancement\.venv\Lib\site-packages\torchvision\models\_utils.py:207: UserWarning: The 
-parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
-At line:1 char:374
-+ ... chmark.log; .\.venv\Scripts\python.exe -u -m src.benchmark --datasets ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+python.exe : C:\Projects\Low-Light-Image-Enhancement\.venv\Lib\site-packages\torchvision\models\_utils.py:207: 
+UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 
+'weights' instead.
+At line:1 char:653
++ ... le -Encoding utf8 $log; & $py -u @($s[1..($s.Length-1)]) 2>&1 | Out-F ...
++                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (C:\Projects\Low...ights' instead.:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
@@ -20,34 +20,40 @@ The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1
   warnings.warn(msg)
 
 Loading lolv2_real:   0%|          | 0/100 [00:00<?, ?it/s]
-Loading lolv2_real:   8%|▊         | 8/100 [00:00<00:01, 78.95it/s]
-Loading lolv2_real:  16%|█▌        | 16/100 [00:00<00:01, 77.23it/s]
-Loading lolv2_real:  25%|██▌       | 25/100 [00:00<00:00, 81.60it/s]
-Loading lolv2_real:  34%|███▍      | 34/100 [00:00<00:00, 81.70it/s]
-Loading lolv2_real:  43%|████▎     | 43/100 [00:00<00:00, 80.82it/s]
-Loading lolv2_real:  52%|█████▏    | 52/100 [00:00<00:00, 80.20it/s]
-Loading lolv2_real:  61%|██████    | 61/100 [00:00<00:00, 80.07it/s]
-Loading lolv2_real:  70%|███████   | 70/100 [00:00<00:00, 81.21it/s]
-Loading lolv2_real:  79%|███████▉  | 79/100 [00:00<00:00, 80.74it/s]
-Loading lolv2_real:  88%|████████▊ | 88/100 [00:01<00:00, 77.36it/s]
-Loading lolv2_real:  96%|█████████▌| 96/100 [00:01<00:00, 76.41it/s]
-Loading lolv2_real: 100%|██████████| 100/100 [00:01<00:00, 78.79it/s]
+Loading lolv2_real:   9%|▉         | 9/100 [00:00<00:01, 81.52it/s]
+Loading lolv2_real:  18%|█▊        | 18/100 [00:00<00:00, 83.40it/s]
+Loading lolv2_real:  27%|██▋       | 27/100 [00:00<00:00, 85.96it/s]
+Loading lolv2_real:  36%|███▌      | 36/100 [00:00<00:00, 86.80it/s]
+Loading lolv2_real:  45%|████▌     | 45/100 [00:00<00:00, 86.69it/s]
+Loading lolv2_real:  54%|█████▍    | 54/100 [00:00<00:00, 83.88it/s]
+Loading lolv2_real:  63%|██████▎   | 63/100 [00:00<00:00, 83.42it/s]
+Loading lolv2_real:  72%|███████▏  | 72/100 [00:00<00:00, 82.07it/s]
+Loading lolv2_real:  81%|████████  | 81/100 [00:00<00:00, 78.22it/s]
+Loading lolv2_real:  89%|████████▉ | 89/100 [00:01<00:00, 77.54it/s]
+Loading lolv2_real:  97%|█████████▋| 97/100 [00:01<00:00, 76.18it/s]
+Loading lolv2_real: 100%|██████████| 100/100 [00:01<00:00, 80.71it/s]
 
-Evaluating lolv2_real:   0%|          | 0/13 [00:00<?, ?it/s]
-Evaluating lolv2_real:   8%|▊         | 1/13 [00:30<06:04, 30.34s/it]
-Evaluating lolv2_real:  15%|█▌        | 2/13 [01:00<05:32, 30.19s/it]
-Evaluating lolv2_real:  23%|██▎       | 3/13 [01:30<04:59, 29.97s/it]
-Evaluating lolv2_real:  31%|███       | 4/13 [02:29<06:12, 41.42s/it]
-Evaluating lolv2_real:  38%|███▊      | 5/13 [03:36<06:45, 50.63s/it]
-Evaluating lolv2_real:  46%|████▌     | 6/13 [04:36<06:17, 53.90s/it]
-Evaluating lolv2_real:  54%|█████▍    | 7/13 [05:36<05:36, 56.07s/it]
-Evaluating lolv2_real:  62%|██████▏   | 8/13 [06:52<05:10, 62.15s/it]
-Evaluating lolv2_real:  69%|██████▉   | 9/13 [07:25<03:32, 53.25s/it]
-Evaluating lolv2_real:  77%|███████▋  | 10/13 [08:52<03:10, 63.50s/it]
-Evaluating lolv2_real:  85%|████████▍ | 11/13 [10:16<02:19, 69.91s/it]
-Evaluating lolv2_real:  92%|█████████▏| 12/13 [11:39<01:13, 74.00s/it]
-Evaluating lolv2_real: 100%|██████████| 13/13 [12:35<00:00, 68.54s/it]
-Evaluating lolv2_real: 100%|██████████| 13/13 [12:35<00:00, 58.15s/it]
+Evaluating lolv2_real:   0%|          | 0/19 [00:00<?, ?it/s]
+Evaluating lolv2_real:   5%|▌         | 1/19 [00:28<08:36, 28.71s/it]
+Evaluating lolv2_real:  11%|█         | 2/19 [00:56<08:03, 28.45s/it]
+Evaluating lolv2_real:  16%|█▌        | 3/19 [01:26<07:40, 28.76s/it]
+Evaluating lolv2_real:  21%|██        | 4/19 [02:22<09:55, 39.69s/it]
+Evaluating lolv2_real:  26%|██▋       | 5/19 [03:19<10:41, 45.84s/it]
+Evaluating lolv2_real:  32%|███▏      | 6/19 [04:16<10:44, 49.57s/it]
+Evaluating lolv2_real:  37%|███▋      | 7/19 [05:13<10:24, 52.00s/it]
+Evaluating lolv2_real:  42%|████▏     | 8/19 [06:25<10:44, 58.62s/it]
+Evaluating lolv2_real:  47%|████▋     | 9/19 [06:56<08:18, 49.90s/it]
+Evaluating lolv2_real:  53%|█████▎    | 10/19 [08:33<09:40, 64.52s/it]
+Evaluating lolv2_real:  58%|█████▊    | 11/19 [09:57<09:22, 70.35s/it]
+Evaluating lolv2_real:  63%|██████▎   | 12/19 [11:19<08:38, 74.00s/it]
+Evaluating lolv2_real:  68%|██████▊   | 13/19 [12:15<06:51, 68.54s/it]
+Evaluating lolv2_real:  74%|███████▎  | 14/19 [12:45<04:44, 56.95s/it]
+Evaluating lolv2_real:  79%|███████▉  | 15/19 [13:29<03:31, 52.77s/it]
+Evaluating lolv2_real:  84%|████████▍ | 16/19 [14:28<02:44, 54.70s/it]
+Evaluating lolv2_real:  89%|████████▉ | 17/19 [14:59<01:35, 47.71s/it]
+Evaluating lolv2_real:  95%|█████████▍| 18/19 [16:24<00:58, 58.98s/it]
+Evaluating lolv2_real: 100%|██████████| 19/19 [17:26<00:00, 59.62s/it]
+Evaluating lolv2_real: 100%|██████████| 19/19 [17:26<00:00, 55.05s/it]
 lolv2_real       gamma                        PSNR  17.57  SSIM 0.623
 lolv2_real       hist_eq                      PSNR  12.98  SSIM 0.418
 lolv2_real       clahe                        PSNR  14.96  SSIM 0.427
@@ -61,32 +67,44 @@ lolv2_real       zerodce_n2n_nogain           PSNR  15.85  SSIM 0.741
 lolv2_real       zerodce_noise_aware          PSNR  15.83  SSIM 0.743
 lolv2_real       zerodce_noise_aware_n2nsel   PSNR  15.16  SSIM 0.497
 lolv2_real       zerodcepp_noise_aware        PSNR  17.02  SSIM 0.753
+lolv2_real       sci                          PSNR  17.36  SSIM 0.536
+lolv2_real       ruas                         PSNR  15.35  SSIM 0.490
+lolv2_real       zerodce_last                 PSNR  12.87  SSIM 0.448
+lolv2_real       zerodcepp_last_s4            PSNR  12.21  SSIM 0.439
+lolv2_real       zerodce_last_noise_aware     PSNR  13.96  SSIM 0.718
+lolv2_real       zerodcepp_last_noise_aware   PSNR  13.12  SSIM 0.702
 
 Loading lolv2_synthetic:   0%|          | 0/100 [00:00<?, ?it/s]
-Loading lolv2_synthetic:  12%|█▏        | 12/100 [00:00<00:00, 116.07it/s]
-Loading lolv2_synthetic:  26%|██▌       | 26/100 [00:00<00:00, 124.21it/s]
-Loading lolv2_synthetic:  39%|███▉      | 39/100 [00:00<00:00, 116.74it/s]
-Loading lolv2_synthetic:  52%|█████▏    | 52/100 [00:00<00:00, 120.71it/s]
-Loading lolv2_synthetic:  65%|██████▌   | 65/100 [00:00<00:00, 121.25it/s]
-Loading lolv2_synthetic:  78%|███████▊  | 78/100 [00:00<00:00, 123.09it/s]
-Loading lolv2_synthetic:  91%|█████████ | 91/100 [00:00<00:00, 119.93it/s]
-Loading lolv2_synthetic: 100%|██████████| 100/100 [00:00<00:00, 121.03it/s]
+Loading lolv2_synthetic:  12%|█▏        | 12/100 [00:00<00:00, 118.17it/s]
+Loading lolv2_synthetic:  25%|██▌       | 25/100 [00:00<00:00, 121.51it/s]
+Loading lolv2_synthetic:  38%|███▊      | 38/100 [00:00<00:00, 124.64it/s]
+Loading lolv2_synthetic:  51%|█████     | 51/100 [00:00<00:00, 126.32it/s]
+Loading lolv2_synthetic:  64%|██████▍   | 64/100 [00:00<00:00, 126.83it/s]
+Loading lolv2_synthetic:  77%|███████▋  | 77/100 [00:00<00:00, 127.35it/s]
+Loading lolv2_synthetic:  91%|█████████ | 91/100 [00:00<00:00, 127.99it/s]
+Loading lolv2_synthetic: 100%|██████████| 100/100 [00:00<00:00, 126.60it/s]
 
-Evaluating lolv2_synthetic:   0%|          | 0/13 [00:00<?, ?it/s]
-Evaluating lolv2_synthetic:   8%|▊         | 1/13 [00:18<03:45, 18.80s/it]
-Evaluating lolv2_synthetic:  15%|█▌        | 2/13 [00:37<03:27, 18.85s/it]
-Evaluating lolv2_synthetic:  23%|██▎       | 3/13 [00:56<03:08, 18.85s/it]
-Evaluating lolv2_synthetic:  31%|███       | 4/13 [01:31<03:47, 25.32s/it]
-Evaluating lolv2_synthetic:  38%|███▊      | 5/13 [02:06<03:49, 28.74s/it]
-Evaluating lolv2_synthetic:  46%|████▌     | 6/13 [02:41<03:36, 30.86s/it]
-Evaluating lolv2_synthetic:  54%|█████▍    | 7/13 [03:15<03:10, 31.75s/it]
-Evaluating lolv2_synthetic:  62%|██████▏   | 8/13 [03:59<02:58, 35.73s/it]
-Evaluating lolv2_synthetic:  69%|██████▉   | 9/13 [04:19<02:03, 30.95s/it]
-Evaluating lolv2_synthetic:  77%|███████▋  | 10/13 [05:14<01:55, 38.40s/it]
-Evaluating lolv2_synthetic:  85%|████████▍ | 11/13 [06:12<01:28, 44.17s/it]
-Evaluating lolv2_synthetic:  92%|█████████▏| 12/13 [07:05<00:47, 47.08s/it]
-Evaluating lolv2_synthetic: 100%|██████████| 13/13 [07:42<00:00, 43.76s/it]
-Evaluating lolv2_synthetic: 100%|██████████| 13/13 [07:42<00:00, 35.54s/it]
+Evaluating lolv2_synthetic:   0%|          | 0/19 [00:00<?, ?it/s]
+Evaluating lolv2_synthetic:   5%|▌         | 1/19 [00:19<05:51, 19.55s/it]
+Evaluating lolv2_synthetic:  11%|█         | 2/19 [00:37<05:20, 18.85s/it]
+Evaluating lolv2_synthetic:  16%|█▌        | 3/19 [00:56<05:00, 18.80s/it]
+Evaluating lolv2_synthetic:  21%|██        | 4/19 [01:34<06:32, 26.17s/it]
+Evaluating lolv2_synthetic:  26%|██▋       | 5/19 [02:11<07:01, 30.08s/it]
+Evaluating lolv2_synthetic:  32%|███▏      | 6/19 [02:48<07:02, 32.48s/it]
+Evaluating lolv2_synthetic:  37%|███▋      | 7/19 [03:24<06:44, 33.72s/it]
+Evaluating lolv2_synthetic:  42%|████▏     | 8/19 [04:11<06:57, 37.94s/it]
+Evaluating lolv2_synthetic:  47%|████▋     | 9/19 [04:31<05:24, 32.40s/it]
+Evaluating lolv2_synthetic:  53%|█████▎    | 10/19 [05:24<05:48, 38.68s/it]
+Evaluating lolv2_synthetic:  58%|█████▊    | 11/19 [06:17<05:44, 43.11s/it]
+Evaluating lolv2_synthetic:  63%|██████▎   | 12/19 [07:08<05:18, 45.51s/it]
+Evaluating lolv2_synthetic:  68%|██████▊   | 13/19 [07:42<04:11, 41.90s/it]
+Evaluating lolv2_synthetic:  74%|███████▎  | 14/19 [07:59<02:51, 34.35s/it]
+Evaluating lolv2_synthetic:  79%|███████▉  | 15/19 [08:20<02:01, 30.30s/it]
+Evaluating lolv2_synthetic:  84%|████████▍ | 16/19 [08:50<01:31, 30.36s/it]
+Evaluating lolv2_synthetic:  89%|████████▉ | 17/19 [09:07<00:52, 26.43s/it]
+Evaluating lolv2_synthetic:  95%|█████████▍| 18/19 [09:49<00:30, 30.88s/it]
+Evaluating lolv2_synthetic: 100%|██████████| 19/19 [10:18<00:00, 30.30s/it]
+Evaluating lolv2_synthetic: 100%|██████████| 19/19 [10:18<00:00, 32.53s/it]
 lolv2_synthetic  gamma                        PSNR  17.48  SSIM 0.801
 lolv2_synthetic  hist_eq                      PSNR  15.73  SSIM 0.740
 lolv2_synthetic  clahe                        PSNR  14.69  SSIM 0.704
@@ -100,4 +118,10 @@ lolv2_synthetic  zerodce_n2n_nogain           PSNR  15.41  SSIM 0.786
 lolv2_synthetic  zerodce_noise_aware          PSNR  15.38  SSIM 0.784
 lolv2_synthetic  zerodce_noise_aware_n2nsel   PSNR  15.52  SSIM 0.783
 lolv2_synthetic  zerodcepp_noise_aware        PSNR  15.35  SSIM 0.766
-END 12/02/2026 01:48:00 exit=0 elapsed_min=20.5
+lolv2_synthetic  sci                          PSNR  15.43  SSIM 0.750
+lolv2_synthetic  ruas                         PSNR  13.41  SSIM 0.646
+lolv2_synthetic  zerodce_last                 PSNR  13.47  SSIM 0.753
+lolv2_synthetic  zerodcepp_last_s4            PSNR  14.18  SSIM 0.758
+lolv2_synthetic  zerodce_last_noise_aware     PSNR  13.60  SSIM 0.756
+lolv2_synthetic  zerodcepp_last_noise_aware   PSNR  14.32  SSIM 0.769
+END 12/02/2026 03:54:18 exit=0 elapsed_min=27.9

@@ -1,1 +1,3 @@
-﻿All checks passed!
+ruff check . --exclude report  (report/ and 'sample report.pdf' are untracked files not created in this session)
+All checks passed!
+55 files already formatted

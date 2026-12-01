@@ -1,0 +1,133 @@
+dataset,comparison,a,b,metric,n,mean_diff,median_diff,wins,p,p_holm
+LOL eval15,H1 proposed vs bilateral,zerodce_noise_aware,zerodce_bilateral,psnr,15,0.04225333333333398,-0.00969999999999871,7,0.638671875,1.0
+LOL eval15,H1 proposed vs bilateral,zerodce_noise_aware,zerodce_bilateral,ssim,15,0.02261333333333333,0.022800000000000042,13,0.00042724609375,0.013671875
+LOL eval15,H1 proposed vs bilateral,zerodce_noise_aware,zerodce_bilateral,psnr_gt_mean,15,0.20046666666666582,0.11550000000000082,11,0.01507568359375,0.22613525390625
+LOL eval15,H1 proposed vs bilateral,zerodce_noise_aware,zerodce_bilateral,lpips,15,-0.12559333333333333,-0.1225,15,6.103515625e-05,0.002685546875
+LOL eval15,H2 gain vs no gain,zerodce_noise_aware,zerodce_n2n_nogain,psnr,15,-0.02233333333333327,-0.017399999999998528,2,0.00042724609375,0.013671875
+LOL eval15,H2 gain vs no gain,zerodce_noise_aware,zerodce_n2n_nogain,ssim,15,0.002853333333333345,0.0030999999999999917,14,0.0053763555368267985,0.12365617734701637
+LOL eval15,H2 gain vs no gain,zerodce_noise_aware,zerodce_n2n_nogain,psnr_gt_mean,15,-0.032580000000000574,-0.03300000000000125,3,0.00201416015625,0.05438232421875
+LOL eval15,H2 gain vs no gain,zerodce_noise_aware,zerodce_n2n_nogain,lpips,15,-0.0007800000000000084,-0.0008999999999999841,11,0.16390183006673553,1.0
+LOL eval15,H3 Zero-DCE++ (1/4) vs Zero-DCE,zerodcepp_s4,zerodce,psnr,15,1.5825,2.2135,11,0.072998046875,0.63720703125
+LOL eval15,H3 Zero-DCE++ (1/4) vs Zero-DCE,zerodcepp_s4,zerodce,ssim,15,0.03299999999999998,0.022499999999999964,13,0.00262451171875,0.0682373046875
+LOL eval15,H3 Zero-DCE++ (1/4) vs Zero-DCE,zerodcepp_s4,zerodce,psnr_gt_mean,15,0.6788599999999997,0.7772999999999968,10,0.27685546875,1.0
+LOL eval15,H3 Zero-DCE++ (1/4) vs Zero-DCE,zerodcepp_s4,zerodce,lpips,15,-0.04537999999999999,-0.04510000000000003,15,6.103515625e-05,0.002685546875
+LOL eval15,Proposed vs SCI,zerodce_noise_aware,sci,psnr,15,3.0111066666666675,6.1835,10,0.15142822265625,1.0
+LOL eval15,Proposed vs SCI,zerodce_noise_aware,sci,ssim,15,0.24322,0.2571,14,0.00018310546875,0.0062255859375
+LOL eval15,Proposed vs SCI,zerodce_noise_aware,sci,psnr_gt_mean,15,2.886913333333333,4.0412,12,0.00836181640625,0.1839599609375
+LOL eval15,Proposed vs SCI,zerodce_noise_aware,sci,lpips,15,-0.13026000000000001,-0.12230000000000002,14,0.0006103515625,0.018310546875
+LOL eval15,Proposed vs RUAS,zerodce_noise_aware,ruas,psnr,15,1.419106666666667,2.9298,10,0.33026123046875,1.0
+LOL eval15,Proposed vs RUAS,zerodce_noise_aware,ruas,ssim,15,0.26561999999999997,0.29600000000000004,15,6.103515625e-05,0.002685546875
+LOL eval15,Proposed vs RUAS,zerodce_noise_aware,ruas,psnr_gt_mean,15,3.3523599999999987,4.283800000000001,13,0.00262451171875,0.0682373046875
+LOL eval15,Proposed vs RUAS,zerodce_noise_aware,ruas,lpips,15,-0.06118000000000001,-0.036900000000000016,11,0.012451171875,0.22384087629065022
+LOL eval15,Proposed fast vs SCI,zerodcepp_noise_aware,sci,psnr,15,4.3804333333333325,5.011700000000001,12,0.01025390625,0.21533203125
+LOL eval15,Proposed fast vs SCI,zerodcepp_noise_aware,sci,ssim,15,0.24306666666666665,0.2621,14,0.0001220703125,0.00439453125
+LOL eval15,Proposed fast vs SCI,zerodcepp_noise_aware,sci,psnr_gt_mean,15,3.3039266666666673,3.2561999999999998,14,0.00262451171875,0.0682373046875
+LOL eval15,Proposed fast vs SCI,zerodcepp_noise_aware,sci,lpips,15,-0.1312,-0.1315,14,0.0001220703125,0.00439453125
+LOL eval15,Proposed fast vs RUAS,zerodcepp_noise_aware,ruas,psnr,15,2.788433333333333,4.264999999999999,11,0.01025390625,0.21533203125
+LOL eval15,Proposed fast vs RUAS,zerodcepp_noise_aware,ruas,ssim,15,0.26546666666666663,0.2593,15,6.103515625e-05,0.002685546875
+LOL eval15,Proposed fast vs RUAS,zerodcepp_noise_aware,ruas,psnr_gt_mean,15,3.7693733333333337,3.7436000000000007,14,0.00115966796875,0.032470703125
+LOL eval15,Proposed fast vs RUAS,zerodcepp_noise_aware,ruas,lpips,15,-0.06212,-0.0532,14,0.0006103515625,0.018310546875
+LOL eval15,Selection rule: new vs old,zerodce_noise_aware,zerodce_noise_aware_n2nsel,psnr,15,0.6292733333333337,0.4681999999999995,14,0.00018310546875,0.0062255859375
+LOL eval15,Selection rule: new vs old,zerodce_noise_aware,zerodce_noise_aware_n2nsel,ssim,15,0.21264666666666668,0.22299999999999998,15,6.103515625e-05,0.002685546875
+LOL eval15,Selection rule: new vs old,zerodce_noise_aware,zerodce_noise_aware_n2nsel,psnr_gt_mean,15,1.164626666666666,0.9594999999999985,15,6.103515625e-05,0.002685546875
+LOL eval15,Selection rule: new vs old,zerodce_noise_aware,zerodce_noise_aware_n2nsel,lpips,15,-0.12094666666666669,-0.12279999999999996,15,6.103515625e-05,0.002685546875
+LOL eval15,Reference-free proposed vs bilateral,zerodce_last_noise_aware,zerodce_bilateral,psnr,15,-1.9857933333333329,-2.8749000000000002,3,0.01507568359375,0.22613525390625
+LOL eval15,Reference-free proposed vs bilateral,zerodce_last_noise_aware,zerodce_bilateral,ssim,15,0.003266666666666662,-0.0020000000000000018,6,0.803955078125,1.0
+LOL eval15,Reference-free proposed vs bilateral,zerodce_last_noise_aware,zerodce_bilateral,psnr_gt_mean,15,-0.728500000000001,-0.917900000000003,4,0.063720703125,0.63720703125
+LOL eval15,Reference-free proposed vs bilateral,zerodce_last_noise_aware,zerodce_bilateral,lpips,15,-0.10560666666666668,-0.1036,15,6.103515625e-05,0.002685546875
+LOL eval15,Reference-free vs PSNR-selected curves,zerodce_last_noise_aware,zerodce_noise_aware,psnr,15,-2.0280466666666666,-2.9018999999999995,3,0.01025390625,0.21533203125
+LOL eval15,Reference-free vs PSNR-selected curves,zerodce_last_noise_aware,zerodce_noise_aware,ssim,15,-0.019346666666666668,-0.0242,4,0.063720703125,0.63720703125
+LOL eval15,Reference-free vs PSNR-selected curves,zerodce_last_noise_aware,zerodce_noise_aware,psnr_gt_mean,15,-0.9289666666666669,-1.3926000000000016,4,0.0301513671875,0.36181640625
+LOL eval15,Reference-free vs PSNR-selected curves,zerodce_last_noise_aware,zerodce_noise_aware,lpips,15,0.019986666666666673,0.022699999999999998,3,0.012435604238369457,0.22384087629065022
+LOL eval15,Reference-free fast vs PSNR-selected curves,zerodcepp_last_noise_aware,zerodcepp_noise_aware,psnr,15,-4.055979999999999,-6.594299999999999,3,0.012451171875,0.22384087629065022
+LOL eval15,Reference-free fast vs PSNR-selected curves,zerodcepp_last_noise_aware,zerodcepp_noise_aware,ssim,15,-0.03826666666666666,-0.03849999999999998,4,0.1688232421875,1.0
+LOL eval15,Reference-free fast vs PSNR-selected curves,zerodcepp_last_noise_aware,zerodcepp_noise_aware,psnr_gt_mean,15,-3.2858533333333337,-4.5440000000000005,4,0.01507568359375,0.22613525390625
+LOL eval15,Reference-free fast vs PSNR-selected curves,zerodcepp_last_noise_aware,zerodcepp_noise_aware,lpips,15,0.02994,0.04049999999999998,4,0.05535888671875,0.60894775390625
+LOL-v2 Real_captured test (in-distribution),H1 proposed vs bilateral,zerodce_noise_aware,zerodce_bilateral,psnr,100,-0.046392000000000044,-0.03514999999999979,23,9.410584677312138e-06,9.410584677312138e-05
+LOL-v2 Real_captured test (in-distribution),H1 proposed vs bilateral,zerodce_noise_aware,zerodce_bilateral,ssim,100,0.026418000000000004,0.02100000000000002,71,2.088538274512935e-08,3.759368894123283e-07
+LOL-v2 Real_captured test (in-distribution),H1 proposed vs bilateral,zerodce_noise_aware,zerodce_bilateral,psnr_gt_mean,100,0.25137899999999996,0.21674999999999933,65,1.4902161439614736e-07,2.3843458303383577e-06
+LOL-v2 Real_captured test (in-distribution),H1 proposed vs bilateral,zerodce_noise_aware,zerodce_bilateral,lpips,100,-0.171218,-0.1783,100,3.896120241954008e-18,1.714196201525911e-16
+LOL-v2 Real_captured test (in-distribution),H2 gain vs no gain,zerodce_noise_aware,zerodce_n2n_nogain,psnr,100,-0.02132900000000012,-0.011250000000000426,15,4.8052902616180715e-09,1.009110954939795e-07
+LOL-v2 Real_captured test (in-distribution),H2 gain vs no gain,zerodce_noise_aware,zerodce_n2n_nogain,ssim,100,0.002004999999999999,0.0015999999999999903,63,4.705100129171863e-06,5.40302863672489e-05
+LOL-v2 Real_captured test (in-distribution),H2 gain vs no gain,zerodce_noise_aware,zerodce_n2n_nogain,psnr_gt_mean,100,-0.03356,-0.03315000000000268,22,2.4571682705084806e-07,3.685752405762721e-06
+LOL-v2 Real_captured test (in-distribution),H2 gain vs no gain,zerodce_noise_aware,zerodce_n2n_nogain,lpips,100,0.0012490000000000018,0.0020999999999999908,32,0.0031229303613685543,0.02186051252957988
+LOL-v2 Real_captured test (in-distribution),H3 Zero-DCE++ (1/4) vs Zero-DCE,zerodcepp_s4,zerodce,psnr,100,1.539231,1.8862499999999995,72,4.165949265329798e-07,5.832328971461717e-06
+LOL-v2 Real_captured test (in-distribution),H3 Zero-DCE++ (1/4) vs Zero-DCE,zerodcepp_s4,zerodce,ssim,100,0.046053000000000004,0.041100000000000025,95,8.022065843677679e-18,2.968164362160741e-16
+LOL-v2 Real_captured test (in-distribution),H3 Zero-DCE++ (1/4) vs Zero-DCE,zerodcepp_s4,zerodce,psnr_gt_mean,100,0.32574500000000006,-0.3186499999999981,48,0.0868440173822393,0.4342200869111965
+LOL-v2 Real_captured test (in-distribution),H3 Zero-DCE++ (1/4) vs Zero-DCE,zerodcepp_s4,zerodce,lpips,100,-0.06406899999999999,-0.06469999999999998,99,4.015702944049438e-18,1.714196201525911e-16
+LOL-v2 Real_captured test (in-distribution),Proposed vs SCI,zerodce_noise_aware,sci,psnr,100,-1.5322399999999998,-3.5802499999999995,44,0.05082332653297752,0.3049399591978651
+LOL-v2 Real_captured test (in-distribution),Proposed vs SCI,zerodce_noise_aware,sci,ssim,100,0.20635800000000004,0.17620000000000002,89,1.57569453660269e-14,5.042222517128608e-13
+LOL-v2 Real_captured test (in-distribution),Proposed vs SCI,zerodce_noise_aware,sci,psnr_gt_mean,100,2.86262,3.9685500000000014,77,1.1456735644209946e-08,2.2913471288419893e-07
+LOL-v2 Real_captured test (in-distribution),Proposed vs SCI,zerodce_noise_aware,sci,lpips,100,-0.06477999999999999,-0.07750000000000001,65,3.691338277924503e-05,0.00033222044501320526
+LOL-v2 Real_captured test (in-distribution),Proposed vs RUAS,zerodce_noise_aware,ruas,psnr,100,0.48004699999999983,-0.9684999999999988,46,0.4555970482246179,1.0
+LOL-v2 Real_captured test (in-distribution),Proposed vs RUAS,zerodce_noise_aware,ruas,ssim,100,0.2527290000000001,0.23525000000000001,100,3.896120241954008e-18,1.714196201525911e-16
+LOL-v2 Real_captured test (in-distribution),Proposed vs RUAS,zerodce_noise_aware,ruas,psnr_gt_mean,100,3.4383179999999998,3.3843000000000005,84,1.2028611792100836e-13,3.6085835376302506e-12
+LOL-v2 Real_captured test (in-distribution),Proposed vs RUAS,zerodce_noise_aware,ruas,lpips,100,-0.06678200000000001,-0.06459999999999999,84,4.4496763085456603e-13,1.2459093663927849e-11
+LOL-v2 Real_captured test (in-distribution),Proposed fast vs SCI,zerodcepp_noise_aware,sci,psnr,100,-0.33952699999999986,1.2363500000000016,54,0.41908693342222414,1.0
+LOL-v2 Real_captured test (in-distribution),Proposed fast vs SCI,zerodcepp_noise_aware,sci,ssim,100,0.217134,0.25244999999999995,90,1.184510045715902e-16,3.9088831508624766e-15
+LOL-v2 Real_captured test (in-distribution),Proposed fast vs SCI,zerodcepp_noise_aware,sci,psnr_gt_mean,100,2.7517630000000004,3.169699999999999,89,4.811373219237918e-12,1.1547295726171003e-10
+LOL-v2 Real_captured test (in-distribution),Proposed fast vs SCI,zerodcepp_noise_aware,sci,lpips,100,-0.06752300000000001,-0.08085,68,4.502523863937408e-06,5.40302863672489e-05
+LOL-v2 Real_captured test (in-distribution),Proposed fast vs RUAS,zerodcepp_noise_aware,ruas,psnr,100,1.67276,2.0901499999999995,73,4.477204297201604e-07,5.832328971461717e-06
+LOL-v2 Real_captured test (in-distribution),Proposed fast vs RUAS,zerodcepp_noise_aware,ruas,ssim,100,0.263505,0.27394999999999997,100,3.8965598450959084e-18,1.714196201525911e-16
+LOL-v2 Real_captured test (in-distribution),Proposed fast vs RUAS,zerodcepp_noise_aware,ruas,psnr_gt_mean,100,3.327461,3.3766,94,2.0195637546078604e-17,7.068473141127511e-16
+LOL-v2 Real_captured test (in-distribution),Proposed fast vs RUAS,zerodcepp_noise_aware,ruas,lpips,100,-0.069525,-0.06695000000000001,92,5.648540392857303e-17,1.920503733571483e-15
+LOL-v2 Real_captured test (in-distribution),Selection rule: new vs old,zerodce_noise_aware,zerodce_noise_aware_n2nsel,psnr,100,0.6727870000000001,0.33395000000000064,77,1.2669043868636278e-13,3.674022721904521e-12
+LOL-v2 Real_captured test (in-distribution),Selection rule: new vs old,zerodce_noise_aware,zerodce_noise_aware_n2nsel,ssim,100,0.24532399999999996,0.24425000000000008,100,3.895900458013434e-18,1.714196201525911e-16
+LOL-v2 Real_captured test (in-distribution),Selection rule: new vs old,zerodce_noise_aware,zerodce_noise_aware_n2nsel,psnr_gt_mean,100,1.424589,1.6403499999999998,98,4.3971135541818935e-18,1.714196201525911e-16
+LOL-v2 Real_captured test (in-distribution),Selection rule: new vs old,zerodce_noise_aware,zerodce_noise_aware_n2nsel,lpips,100,-0.12723600000000002,-0.11185,94,1.9605533672026747e-17,7.057992121929629e-16
+LOL-v2 Real_captured test (in-distribution),Reference-free proposed vs bilateral,zerodce_last_noise_aware,zerodce_bilateral,psnr,100,-1.9209320000000003,-2.2131499999999997,15,2.8844302938190082e-12,7.21107573454752e-11
+LOL-v2 Real_captured test (in-distribution),Reference-free proposed vs bilateral,zerodce_last_noise_aware,zerodce_bilateral,ssim,100,0.0021120000000000062,-0.0005499999999999394,48,0.9410704803130746,1.0
+LOL-v2 Real_captured test (in-distribution),Reference-free proposed vs bilateral,zerodce_last_noise_aware,zerodce_bilateral,psnr_gt_mean,100,-0.1082940000000001,-0.27030000000000065,42,0.35590737349917767,1.0
+LOL-v2 Real_captured test (in-distribution),Reference-free proposed vs bilateral,zerodce_last_noise_aware,zerodce_bilateral,lpips,100,-0.14917499999999997,-0.1516,100,3.896340037647931e-18,1.714196201525911e-16
+LOL-v2 Real_captured test (in-distribution),Reference-free vs PSNR-selected curves,zerodce_last_noise_aware,zerodce_noise_aware,psnr,100,-1.8745400000000003,-2.1733000000000002,13,1.7205222109437397e-12,4.473357748453723e-11
+LOL-v2 Real_captured test (in-distribution),Reference-free vs PSNR-selected curves,zerodce_last_noise_aware,zerodce_noise_aware,ssim,100,-0.024305999999999998,-0.036599999999999966,22,6.093436640761151e-11,1.4014904273750647e-09
+LOL-v2 Real_captured test (in-distribution),Reference-free vs PSNR-selected curves,zerodce_last_noise_aware,zerodce_noise_aware,psnr_gt_mean,100,-0.3596730000000001,-0.7012000000000009,38,0.0022125636913517266,0.017700509530813813
+LOL-v2 Real_captured test (in-distribution),Reference-free vs PSNR-selected curves,zerodce_last_noise_aware,zerodce_noise_aware,lpips,100,0.022043,0.026849999999999992,16,6.514273489973114e-14,2.019424781891665e-12
+LOL-v2 Real_captured test (in-distribution),Reference-free fast vs PSNR-selected curves,zerodcepp_last_noise_aware,zerodcepp_noise_aware,psnr,100,-3.902131,-4.0733500000000005,16,9.472454917086356e-13,2.557562827613316e-11
+LOL-v2 Real_captured test (in-distribution),Reference-free fast vs PSNR-selected curves,zerodcepp_last_noise_aware,zerodcepp_noise_aware,ssim,100,-0.05126,-0.053249999999999964,23,7.129721272467664e-08,1.2120526163195028e-06
+LOL-v2 Real_captured test (in-distribution),Reference-free fast vs PSNR-selected curves,zerodcepp_last_noise_aware,zerodcepp_noise_aware,psnr_gt_mean,100,-2.3288580000000003,-2.180249999999999,28,1.8355915638406666e-08,3.4876239712972666e-07
+LOL-v2 Real_captured test (in-distribution),Reference-free fast vs PSNR-selected curves,zerodcepp_last_noise_aware,zerodcepp_noise_aware,lpips,100,0.03272100000000001,0.034949999999999995,24,1.1680294017544515e-10,2.5696646838597932e-09
+LOL-v2 Synthetic test (independent),H1 proposed vs bilateral,zerodce_noise_aware,zerodce_bilateral,psnr,100,0.07037,0.028249999999999442,64,2.437103843167472e-05,0.00041430765333847023
+LOL-v2 Synthetic test (independent),H1 proposed vs bilateral,zerodce_noise_aware,zerodce_bilateral,ssim,100,0.084682,0.07185000000000002,99,4.0154765914850665e-18,1.7143896165650897e-16
+LOL-v2 Synthetic test (independent),H1 proposed vs bilateral,zerodce_noise_aware,zerodce_bilateral,psnr_gt_mean,100,0.4050309999999999,0.36190000000000033,98,5.94331234302936e-18,2.377324937211744e-16
+LOL-v2 Synthetic test (independent),H1 proposed vs bilateral,zerodce_noise_aware,zerodce_bilateral,lpips,100,-0.13657600000000003,-0.12599999999999997,100,3.896340037647931e-18,1.7143896165650897e-16
+LOL-v2 Synthetic test (independent),H2 gain vs no gain,zerodce_noise_aware,zerodce_n2n_nogain,psnr,100,-0.027441000000000014,-0.021149999999999558,5,9.813250873196876e-17,3.4346378056189065e-15
+LOL-v2 Synthetic test (independent),H2 gain vs no gain,zerodce_noise_aware,zerodce_n2n_nogain,ssim,100,-0.0021679999999999955,-0.0015999999999999903,22,8.435043695579742e-09,1.6026583021601509e-07
+LOL-v2 Synthetic test (independent),H2 gain vs no gain,zerodce_noise_aware,zerodce_n2n_nogain,psnr_gt_mean,100,-0.03620200000000004,-0.030300000000000438,21,1.1139931585824167e-12,2.5621842647395583e-11
+LOL-v2 Synthetic test (independent),H2 gain vs no gain,zerodce_noise_aware,zerodce_n2n_nogain,lpips,100,0.004115,0.0040999999999999925,18,8.987377895156529e-11,1.9772231369344362e-09
+LOL-v2 Synthetic test (independent),H3 Zero-DCE++ (1/4) vs Zero-DCE,zerodcepp_s4,zerodce,psnr,100,0.03779799999999991,0.06454999999999966,51,0.5202456779483677,1.0
+LOL-v2 Synthetic test (independent),H3 Zero-DCE++ (1/4) vs Zero-DCE,zerodcepp_s4,zerodce,ssim,100,0.003011000000000005,-0.00034999999999996145,50,0.8365567382823155,1.0
+LOL-v2 Synthetic test (independent),H3 Zero-DCE++ (1/4) vs Zero-DCE,zerodcepp_s4,zerodce,psnr_gt_mean,100,-0.36890500000000004,0.1523500000000011,56,0.451454035881917,1.0
+LOL-v2 Synthetic test (independent),H3 Zero-DCE++ (1/4) vs Zero-DCE,zerodcepp_s4,zerodce,lpips,100,0.007136000000000003,0.003149999999999993,47,0.08069431912565601,0.7262488721309042
+LOL-v2 Synthetic test (independent),Proposed vs SCI,zerodce_noise_aware,sci,psnr,100,-0.04922299999999996,-1.1908000000000007,40,0.5359829440153228,1.0
+LOL-v2 Synthetic test (independent),Proposed vs SCI,zerodce_noise_aware,sci,ssim,100,0.034331999999999994,0.0047000000000000375,54,0.04726549096365713,0.4910975896850149
+LOL-v2 Synthetic test (independent),Proposed vs SCI,zerodce_noise_aware,sci,psnr_gt_mean,100,1.9576710000000004,1.6366499999999995,59,0.0005706338510316415,0.00798887391444298
+LOL-v2 Synthetic test (independent),Proposed vs SCI,zerodce_noise_aware,sci,lpips,100,0.030494,0.03065000000000001,35,0.00046487005346443474,0.006973050801966521
+LOL-v2 Synthetic test (independent),Proposed vs RUAS,zerodce_noise_aware,ruas,psnr,100,1.9683619999999997,1.4742499999999996,71,1.820481280431822e-06,3.2768663047772796e-05
+LOL-v2 Synthetic test (independent),Proposed vs RUAS,zerodce_noise_aware,ruas,ssim,100,0.138062,0.15195000000000003,92,2.404435624392263e-15,7.453750435616015e-14
+LOL-v2 Synthetic test (independent),Proposed vs RUAS,zerodce_noise_aware,ruas,psnr_gt_mean,100,2.8148079999999993,1.847949999999999,75,2.1040706935070486e-09,4.208141387014097e-08
+LOL-v2 Synthetic test (independent),Proposed vs RUAS,zerodce_noise_aware,ruas,lpips,100,-0.10072900000000001,-0.10500000000000001,91,1.388248548800462e-16,4.720045065921571e-15
+LOL-v2 Synthetic test (independent),Proposed fast vs SCI,zerodcepp_noise_aware,sci,psnr,100,-0.0781749999999999,-0.7562499999999992,44,0.9123884418157544,1.0
+LOL-v2 Synthetic test (independent),Proposed fast vs SCI,zerodcepp_noise_aware,sci,ssim,100,0.016311,0.0036499999999999866,50,0.13429139899356873,1.0
+LOL-v2 Synthetic test (independent),Proposed fast vs SCI,zerodcepp_noise_aware,sci,psnr_gt_mean,100,1.467849,2.34,65,6.845862261106332e-05,0.0010953379617770131
+LOL-v2 Synthetic test (independent),Proposed fast vs SCI,zerodcepp_noise_aware,sci,lpips,100,0.05088599999999999,0.04995000000000001,27,6.054943980726112e-10,1.2715382359524835e-08
+LOL-v2 Synthetic test (independent),Proposed fast vs RUAS,zerodcepp_noise_aware,ruas,psnr,100,1.93941,2.0568500000000007,88,7.010908510760051e-13,1.6826180425824123e-11
+LOL-v2 Synthetic test (independent),Proposed fast vs RUAS,zerodcepp_noise_aware,ruas,ssim,100,0.120041,0.12925000000000003,96,2.7130839937263226e-17,1.0038410776787393e-15
+LOL-v2 Synthetic test (independent),Proposed fast vs RUAS,zerodcepp_noise_aware,ruas,psnr_gt_mean,100,2.3249859999999996,2.5279000000000016,84,3.698169679402043e-14,1.035487510232572e-12
+LOL-v2 Synthetic test (independent),Proposed fast vs RUAS,zerodcepp_noise_aware,ruas,lpips,100,-0.08033700000000002,-0.08339999999999999,94,1.3329700507875106e-17,5.198583198071292e-16
+LOL-v2 Synthetic test (independent),Selection rule: new vs old,zerodce_noise_aware,zerodce_noise_aware_n2nsel,psnr,100,-0.14014600000000002,-0.1307999999999998,8,1.6837239052045e-13,4.377682153531699e-12
+LOL-v2 Synthetic test (independent),Selection rule: new vs old,zerodce_noise_aware,zerodce_noise_aware_n2nsel,ssim,100,0.0012560000000000021,0.0023500000000000187,61,0.194884948793966,1.0
+LOL-v2 Synthetic test (independent),Selection rule: new vs old,zerodce_noise_aware,zerodce_noise_aware_n2nsel,psnr_gt_mean,100,-0.02409799999999997,-0.023699999999999832,34,0.0015601103699289286,0.02028143480907607
+LOL-v2 Synthetic test (independent),Selection rule: new vs old,zerodce_noise_aware,zerodce_noise_aware_n2nsel,lpips,100,0.032626999999999996,0.029450000000000004,15,1.900802853992812e-14,5.512328276579155e-13
+LOL-v2 Synthetic test (independent),Reference-free proposed vs bilateral,zerodce_last_noise_aware,zerodce_bilateral,psnr,100,-1.7093619999999998,-1.7465499999999992,5,4.6041751652443625e-17,1.6575030594879706e-15
+LOL-v2 Synthetic test (independent),Reference-free proposed vs bilateral,zerodce_last_noise_aware,zerodce_bilateral,ssim,100,0.056103999999999994,0.05229999999999996,84,3.698169679402043e-14,1.035487510232572e-12
+LOL-v2 Synthetic test (independent),Reference-free proposed vs bilateral,zerodce_last_noise_aware,zerodce_bilateral,psnr_gt_mean,100,-0.9006149999999999,-0.9407500000000013,14,6.027785259387459e-13,1.5069463148468648e-11
+LOL-v2 Synthetic test (independent),Reference-free proposed vs bilateral,zerodce_last_noise_aware,zerodce_bilateral,lpips,100,-0.095246,-0.09380000000000001,99,4.670683307897806e-18,1.9149801562381005e-16
+LOL-v2 Synthetic test (independent),Reference-free vs PSNR-selected curves,zerodce_last_noise_aware,zerodce_noise_aware,psnr,100,-1.779732,-1.7668,3,1.4573676877736123e-17,5.537997213539727e-16
+LOL-v2 Synthetic test (independent),Reference-free vs PSNR-selected curves,zerodce_last_noise_aware,zerodce_noise_aware,ssim,100,-0.028578000000000006,-0.026300000000000046,11,2.647065412371868e-16,8.735315860827163e-15
+LOL-v2 Synthetic test (independent),Reference-free vs PSNR-selected curves,zerodce_last_noise_aware,zerodce_noise_aware,psnr_gt_mean,100,-1.3056459999999999,-1.358649999999999,7,7.664886745226835e-16,2.4527637584725873e-14
+LOL-v2 Synthetic test (independent),Reference-free vs PSNR-selected curves,zerodce_last_noise_aware,zerodce_noise_aware,lpips,100,0.04133,0.039850000000000024,0,3.896340037647931e-18,1.7143896165650897e-16
+LOL-v2 Synthetic test (independent),Reference-free fast vs PSNR-selected curves,zerodcepp_last_noise_aware,zerodcepp_noise_aware,psnr,100,-1.0307380000000002,-1.043750000000001,37,0.023250327159845825,0.27900392591814993
+LOL-v2 Synthetic test (independent),Reference-free fast vs PSNR-selected curves,zerodcepp_last_noise_aware,zerodcepp_noise_aware,ssim,100,0.0028850000000000082,-0.007650000000000046,46,0.6474574389756316,1.0
+LOL-v2 Synthetic test (independent),Reference-free fast vs PSNR-selected curves,zerodcepp_last_noise_aware,zerodcepp_noise_aware,psnr_gt_mean,100,-2.9539999999999997,-2.58495,11,4.782479999455785e-15,1.4347439998367354e-13
+LOL-v2 Synthetic test (independent),Reference-free fast vs PSNR-selected curves,zerodcepp_last_noise_aware,zerodcepp_noise_aware,lpips,100,0.006708,0.020449999999999996,36,0.044645235425910444,0.4910975896850149

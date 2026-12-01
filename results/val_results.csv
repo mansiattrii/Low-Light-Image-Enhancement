@@ -1,15 +1,21 @@
 method,settings,psnr_mean,psnr_std,ssim_mean,ssim_std,psnr_gt_mean,ssim_gt_mean,lpips_mean,noise_sigma_mean,brightness_mean,cpu_ms_mean,gpu_ms_mean,learned_params
-input (no enhancement),-,7.2156,1.9646,0.1340,0.0929,16.7511,0.3757,0.6450,1.4755,0.0442,0.0002,,0
-gamma,gamma=0.25,16.3935,3.4458,0.5523,0.1492,18.9370,0.5355,0.5398,6.0669,0.3914,9.4823,,0
-hist_eq,luma (YCrCb),15.2768,2.2403,0.3881,0.1351,18.2342,0.4309,0.6506,14.9035,0.5057,5.0444,,0
-clahe,"clip=32.0, tile=2",15.4971,2.3185,0.3860,0.0974,17.4892,0.3973,0.6685,14.4340,0.4329,5.8197,,0
-zerodce,"E=0.6, official-code loss formulas and weights",16.0750,3.8523,0.4271,0.1542,18.6686,0.4366,0.5434,13.1258,0.4326,238.5750,12.2877,79416
-zerodce_paper,"E=0.6, paper loss equations and weights",15.4867,4.4307,0.4412,0.1571,18.5098,0.4453,0.5231,11.0852,0.4026,238.2270,11.8637,79416
-zerodce_paper_e045,"E=0.45, paper loss equations (ablation: mean brightness of training references)",14.6482,2.4388,0.3803,0.1487,15.4829,0.3574,0.6280,14.3295,0.3824,260.9925,11.9049,79416
-zerodce_bilateral,"Zero-DCE, then bilateral filter (fixed-filter baseline)",17.3626,4.7089,0.7329,0.0963,21.0195,0.7520,0.3987,0.7607,0.4326,228.1603,,79416
-zerodcepp,"Zero-DCE++, full-resolution curves",15.6600,5.0258,0.4489,0.1644,18.7384,0.4385,0.4985,9.9241,0.3545,393.5812,12.0181,10561
-zerodcepp_s4,"Zero-DCE++, curves estimated at 1/4 resolution",15.5280,4.9227,0.4469,0.1634,18.5704,0.4354,0.4991,9.8638,0.3513,13.3764,3.7631,10561
-zerodce_n2n_nogain,Zero-DCE + N2N denoiser without gain map (ablation),17.3369,4.6604,0.7380,0.1025,21.0243,0.7512,0.2844,1.7948,0.4337,476.5952,27.5008,165195
-zerodce_noise_aware,Zero-DCE + gain-conditioned N2N denoiser (proposed),17.3425,4.6626,0.7418,0.1009,21.0471,0.7567,0.2800,1.6820,0.4338,449.6477,27.3811,166491
-zerodce_noise_aware_n2nsel,"Proposed, checkpoint by full val N2N loss (old rule: epoch 1)",16.4463,4.1105,0.4578,0.1535,19.2132,0.4627,0.4731,10.5715,0.4296,453.8432,27.5841,166491
-zerodcepp_noise_aware,"Zero-DCE++ (1/4) + gain-conditioned N2N denoiser (proposed, fast)",16.1710,5.4586,0.6900,0.1453,20.1684,0.7285,0.2929,1.3451,0.3521,225.3059,19.9541,97636
+input (no enhancement),-,7.2156,1.9646,0.1340,0.0929,16.7511,0.3757,0.6450,1.4755,0.0442,0.0001,,0
+gamma,gamma=0.25,16.3935,3.4458,0.5523,0.1492,18.9370,0.5355,0.5398,6.0669,0.3914,7.7722,,0
+hist_eq,luma (YCrCb),15.2768,2.2403,0.3881,0.1351,18.2342,0.4309,0.6506,14.9035,0.5057,5.0776,,0
+clahe,"clip=32.0, tile=2",15.4971,2.3185,0.3860,0.0974,17.4892,0.3973,0.6685,14.4340,0.4329,5.6708,,0
+zerodce,"E=0.6, official-code loss formulas and weights",16.0750,3.8523,0.4271,0.1542,18.6686,0.4366,0.5434,13.1258,0.4326,244.9127,12.4455,79416
+zerodce_paper,"E=0.6, paper loss equations and weights",15.4867,4.4307,0.4412,0.1571,18.5098,0.4453,0.5231,11.0852,0.4026,247.3028,12.5307,79416
+zerodce_paper_e045,"E=0.45, paper loss equations (ablation: mean brightness of training references)",14.6482,2.4388,0.3803,0.1487,15.4829,0.3574,0.6280,14.3295,0.3824,247.2787,12.5763,79416
+zerodce_bilateral,"Zero-DCE, then bilateral filter (fixed-filter baseline)",17.3626,4.7089,0.7329,0.0963,21.0195,0.7520,0.3987,0.7607,0.4326,252.0807,,79416
+zerodcepp,"Zero-DCE++, full-resolution curves",15.6600,5.0258,0.4489,0.1644,18.7384,0.4385,0.4985,9.9241,0.3545,381.0583,12.2721,10561
+zerodcepp_s4,"Zero-DCE++, curves estimated at 1/4 resolution",15.5280,4.9227,0.4469,0.1634,18.5704,0.4354,0.4991,9.8638,0.3513,12.9249,5.6403,10561
+zerodce_n2n_nogain,Zero-DCE + N2N denoiser without gain map (ablation),17.3369,4.6604,0.7380,0.1025,21.0243,0.7512,0.2844,1.7948,0.4337,503.3184,30.9050,165195
+zerodce_noise_aware,Zero-DCE + gain-conditioned N2N denoiser (proposed),17.3425,4.6626,0.7418,0.1009,21.0471,0.7567,0.2800,1.6820,0.4338,494.6717,30.7831,166491
+zerodce_noise_aware_n2nsel,"Proposed, checkpoint by full val N2N loss (old rule: epoch 1)",16.4463,4.1105,0.4578,0.1535,19.2132,0.4627,0.4731,10.5715,0.4296,489.8782,28.3959,166491
+zerodcepp_noise_aware,"Zero-DCE++ (1/4) + gain-conditioned N2N denoiser (proposed, fast)",16.1710,5.4586,0.6900,0.1453,20.1684,0.7285,0.2929,1.3451,0.3521,237.2896,19.8519,97636
+sci,"SCI (CVPR 2022), official medium.pt (trained mainly on LOL and LSRW)",12.3423,4.8981,0.3962,0.1848,17.3562,0.3832,0.4931,6.7627,0.2098,6.0403,2.4280,258
+ruas,"RUAS (CVPR 2021), official lol.pt (3 IEM stages + NRM denoiser)",12.8685,4.1494,0.4008,0.1450,16.7446,0.4075,0.3960,6.3308,0.2822,100.0475,13.8125,3438
+zerodce_last,"Zero-DCE, last epoch (200) instead of best validation PSNR",15.2178,3.0116,0.4117,0.1505,18.4070,0.4458,0.5744,14.6152,0.4994,237.9747,11.4688,79416
+zerodcepp_last_s4,"Zero-DCE++ (1/4), last epoch (200)",14.1393,1.8083,0.3943,0.1571,16.7552,0.4379,0.5972,16.3105,0.5258,12.2682,3.6693,10561
+zerodce_last_noise_aware,Fully reference-free: Zero-DCE last epoch + gain denoiser (n2n_rec),16.7480,3.8836,0.7526,0.0842,20.9979,0.7782,0.2814,2.0177,0.4991,463.6239,27.4529,166491
+zerodcepp_last_noise_aware,"Fully reference-free, fast: Zero-DCE++ (1/4) last epoch + gain denoiser",15.9529,2.6826,0.7312,0.0754,19.1130,0.7648,0.2914,2.4303,0.5258,240.7465,20.8992,97636

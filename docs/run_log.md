@@ -1,55 +1,57 @@
 # Run log
 
-## Summary (updated 2026-12-02)
+## Summary (updated 2026-12-02, after the review items)
 
-**What ran.** Everything planned except the unpaired cross-dataset sets and the optional E7.
-Times are wall-clock on the RTX 3060 Laptop GPU.
+**What ran.**
+- E1–E6.
+- The denoiser selection rule replaced, and E2–E4 retrained under it.
+- SCI and RUAS baselines.
+- A fully reference-free pipeline (last-epoch curves plus 2 new denoisers).
+- Paired significance tests.
 
-| Run | Result | Time |
+Not done: the unpaired sets (DICM/LIME/MEF/NPE), E7, and multiple seeds.
+
+| Step | Result | Time |
 |---|---|---|
-| E1 Zero-DCE++ (`weights/zerodcepp.pth`) | done; best val PSNR at epoch 5 of 200 | 28.3 min |
-| E2/E3/E4, first rule (full val N2N loss) | done (E4 needed one resume); **every run selected epoch 1** | 17.3 / 16.8 / ~16.5 min |
-| Selection rule replaced by the val N2N reconstruction term (code + test) | 131 tests pass, ruff clean | |
-| E2r/E3r/E4r retrained (`weights/denoiser.pth`, `denoiser_nogain.pth`, `denoiser_pp.pth`) | selected epochs 30 / 37 / 24, no NaN | 17.6 / 17.2 / ~16.7 min |
-| E5 evaluate eval15 + val, figures | done | 4.2 + 8.6 + 0.8 min |
-| E6 benchmark on LOL-v2 Real + Synthetic (100 pairs each) | done | 20.5 min |
+| E1 Zero-DCE++ | best val PSNR at epoch 5 | 28.3 min |
+| E2/E3/E4, first rule | each selected epoch 1 (rule failure) | ~17 min each |
+| E2r/E3r/E4r, reconstruction-term rule | epochs 30/37/24, no NaN | ~17 min each |
+| RF1/RF2 denoisers on last-epoch curves | epochs 64/64, no NaN | 19.8 / 17.7 min |
+| Evaluations (eval15, val, figures, LOL-v2 x2) | all exit 0 | ~46 min |
 
-**Key numbers** (eval15: PSNR / SSIM / LPIPS / noise σ; the references' noise σ is 1.88):
+**Key numbers** (eval15: PSNR / SSIM / LPIPS; significance from `results/significance.md`):
 
-| Method | PSNR | SSIM | LPIPS | Noise σ |
-|---|---|---|---|---|
-| Zero-DCE | 16.88 | 0.525 | 0.389 | 9.88 |
-| Bilateral | 17.82 | 0.745 | 0.334 | 0.58 |
-| **Proposed** | 17.86 | 0.767 | 0.209 | 1.41 |
-| No-gain | 17.89 | 0.764 | 0.209 | 1.48 |
-| Old-rule proposed | 17.24 | 0.554 | 0.330 | 8.19 |
-| Zero-DCE++ (1/4 scale) | 18.46 | 0.558 | 0.343 | – |
-| **Zero-DCE++ + denoiser** | 19.23 | 0.767 | 0.208 | 1.20 |
-
-Zero-DCE++ at 1/4 scale runs in 17.5 ms on the CPU vs 285.5 ms for Zero-DCE (16×).
-
-On LOL-v2 Real, the proposed model vs the bilateral filter is 15.83 vs 15.88 dB, with LPIPS
-0.243 vs 0.414 (better on 100/100 images).
+| Method | PSNR | SSIM | LPIPS |
+|---|---|---|---|
+| Bilateral | 17.82 | 0.745 | 0.334 |
+| **Proposed** | 17.86 | 0.767 | 0.209 |
+| **Proposed fast** | 19.23 | 0.767 | 0.208 |
+| SCI | 14.85 | 0.524 | 0.339 |
+| RUAS | 16.45 | 0.502 | 0.270 |
+| Fully reference-free proposed | 15.84 | 0.748 | 0.229 |
 
 **Hypotheses:**
-- **H1: supported.** Same PSNR as the bilateral filter, LPIPS better on every image of eval15
-  and of both LOL-v2 sets, noise near the references' level.
-- **H2: not supported.** The gain map changes PSNR by −0.02 to −0.05 dB, including on the
-  darkest images.
-- **H3: supported.** About 16× faster on the CPU and 2–3× on the GPU, with equal or better
-  quality on eval15 and LOL-v2. The val split is the exception, and the checkpoint is from epoch 5.
-- **H4: supported on LOL-v2.** Unpaired sets not tested.
+- **H1: supported.** SSIM and LPIPS are significantly better than the bilateral filter on all
+  three test sets (LPIPS better on 215/215 images), with equal PSNR.
+- **H2: rejected.** The gain map gives a tiny but significant PSNR loss (−0.02 to −0.03 dB).
+- **H3: supported.** About 16× faster on the CPU, never significantly worse.
+- **H4: supported on LOL-v2 Synthetic** (independent). LOL-v2 Real turned out to be 89%
+  LOL-v1 images.
+
+**Against the published methods:**
+- **RUAS:** the proposed pipeline is better everywhere.
+- **SCI:** better on noisy real data. On clean LOL-v2 Synthetic, SCI has significantly better
+  LPIPS.
+- **Fully reference-free:** costs about 2 dB PSNR (the curves over-brighten), but still beats
+  the bilateral filter on LPIPS.
 
 **Problems:**
-1. The original reference-free selection chose epoch 1 in every run; it is fixed with the new
-   rule, but the new rule was adopted after seeing the old one fail.
-2. Claude Code's low-memory safeguard stopped background training twice (E4, E4r); both runs
-   were resumed from `last.pth`.
-3. Smart App Control blocked the README's cu132 torch wheel, so torch 2.14.1+cu130 was used.
-   Smart App Control was not changed.
-4. Windows PowerShell 5.1 wrote UTF-16 logs once; they were recovered.
-5. Git had no identity configured; commits use this repo's existing author name and email,
-   passed per commit.
+1. The first denoiser selection rule picked epoch 1 (fixed after the fact).
+2. LOL-v2 Real overlaps LOL-v1; the earlier H4 claim was corrected.
+3. Two low-memory stops of background training (both resumed).
+4. Smart App Control blocked cu132 torch; cu130 used.
+5. One set of UTF-16 logs, recovered.
+6. Git has no identity configured; this repo's existing author is passed per commit.
 
 <!-- end of summary -->
 
@@ -179,3 +181,48 @@ On LOL-v2 Real, the proposed model vs the bilateral filter is 15.83 vs 15.88 dB,
 - RESEARCH.md: Results rewritten for the new rule (H1–H4), the method text and E7 updated, and
   the commands for the `_rec` runs added. `results/diagnostic_last_epoch/` (from 12-01) is
   kept as is.
+
+### 2026-12-02 (later): items 1-3 from the project review
+
+- **1. Published baselines (SCI, RUAS).** I cloned the official repositories into a scratch folder,
+  read their model and test code, and checked their licences (SCI: MIT; RUAS: no licence file,
+  so nothing from it is redistributed). I re-implemented both inference networks in
+  `src/baselines.py`, test-first (`tests/test_baselines.py`: checkpoint layouts, loading, the
+  evaluation path). Checked once against the official modules with the official weights on
+  eval15 55.png: maximum absolute difference 0.0 for both. `scripts/fetch_baselines.py`
+  downloads `sci_medium.pt` and `ruas_lol.pt` from pinned commits (SCI f6f88fd, RUAS f621bb1)
+  into `data/baselines/` and checks their SHA-256; they load with `weights_only=True`.
+  Choice of weights: SCI `medium.pt` (trained mainly on LOL+LSRW) and RUAS `lol.pt`, the LOL
+  versions.
+- **2. Significance tests.** `src/stats.py` runs Wilcoxon signed-rank tests with Holm
+  correction, test-first (`tests/test_stats.py`). There are 11 comparisons × 4 metrics per
+  dataset, fixed before running; scipy 1.17.1 added to `requirements-research.txt`. Output:
+  `results/significance.md` / `.csv` (`logs/stats.log`).
+- **3. Reference-free curve networks.** Zero-DCE's weights were also chosen by validation PSNR
+  (epoch 14, base project), not only Zero-DCE++'s (epoch 5). Rule fixed before evaluating: the
+  last epoch (200). I exported `weights/zerodce_last.pth` and `weights/zerodcepp_last.pth` from
+  `last.pth` and trained gain denoisers on them (`scripts/run_reference_free.ps1`, n2n_rec):
+  RF1 19.8 min, RF2 17.7 min, both selected epoch 64, no NaN, weights verified. I did not
+  retrain the no-gain ablation on them (H2 is settled on the main pipeline).
+  `.gitignore` now allows the two `_last` weights. config.yaml gained the `sci`, `ruas`,
+  `zerodce_last`, `zerodcepp_last_s4`, `zerodce_last_noise_aware` and
+  `zerodcepp_last_noise_aware` variants. The app's default weights are unchanged.
+- **Evaluation rerun** (one background chain, waited on in the foreground): eval15 5.2 min, val
+  11.9 min, figures 1.0 min, LOL-v2 benchmark 27.9 min, all exit 0. No low-memory stops.
+- **Problem found: LOL-v2 Real overlaps LOL-v1.** `scripts/check_overlap.py` shows 89/100
+  LOL-v2 Real test inputs are pixel-identical to LOL-v1 images: 83 in our training split, 3 in
+  validation, 3 in eval15. 91 references match a LOL-v1 scene; the other 9 images cover only 3
+  new scenes. The earlier "H4 supported on LOL-v2 Real" (commit acf6610) was therefore wrong.
+  LOL-v2 Real is now labelled in-distribution (config label, stats heading,
+  `results/benchmark/README.md`), and H4 rests on LOL-v2 Synthetic, which has no overlap
+  (maximum thumbnail correlation 0.886). I did not regenerate the LOL-v2 Real benchmark tables,
+  so their header still says "nothing tuned on it"; the README next to them corrects this.
+- RESEARCH.md: Results rewritten (baselines, significance, fully reference-free pipeline, test
+  set independence), plus additions to "What is implemented" and threats to validity.
+- Final checks: `pytest -q` 144 passed. `ruff check` and `ruff format --check` are clean for all
+  project code. A `report/` folder (`build_report.py`, `make_figs.py`,
+  `Minor_Project_Report.docx`) and `sample report.pdf` appeared, untracked, between 03:05 and
+  03:34 while these jobs ran. They were not created in this session, so I left them untouched
+  and uncommitted. `ruff` reports 423 findings in `report/*.py`. If that report quotes the
+  earlier results, note the corrections above (H4 and LOL-v2 Real, the new baselines and the
+  significance tests).

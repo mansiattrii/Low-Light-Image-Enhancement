@@ -1,0 +1,2 @@
+LOL-v2 Real_captured test (100 images): 89 inputs identical to LOL-v1 (our485 train 83, validation 3, eval15 3); 91 references match a LOL-v1 scene (corr > 0.98)
+LOL-v2 Synthetic test (100 images): 0 inputs identical to LOL-v1 (our485 train 0, validation 0, eval15 0); 0 references match a LOL-v1 scene (corr > 0.98)

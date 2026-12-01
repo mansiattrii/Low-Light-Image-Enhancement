@@ -58,6 +58,22 @@ amplified help?
 | GT-mean PSNR/SSIM, LPIPS (optional), noise σ in every table | `src/metrics.py`, `src/evaluate.py` | yes |
 | Cross-dataset evaluation: paired (LOL-v2) and unpaired (DICM, LIME, MEF, NPE, with NIQE) | `src/benchmark.py` | unpaired run |
 | All new models as evaluation variants (skipped until trained) | `config.yaml: evaluation.zerodce_variants` | – |
+| SCI and RUAS inference networks for the official weights (`baseline:` variants) | `src/baselines.py`, `scripts/fetch_baselines.py` | checkpoint layouts, loading, evaluation path; matches official code exactly (checked once) |
+| Paired Wilcoxon signed-rank tests with Holm correction | `src/stats.py` → `results/significance.md` | Holm, wins, ties, image alignment |
+| LOL-v2 / LOL-v1 overlap check | `scripts/check_overlap.py` | – |
+
+**Additional runs (2026-12-02):**
+
+```powershell
+python scripts/fetch_baselines.py          # SCI and RUAS checkpoints -> data/baselines/
+powershell -ExecutionPolicy Bypass -File scripts\run_reference_free.ps1   # last-epoch curves + denoisers
+python -m src.evaluate; python -m src.benchmark --datasets lolv2_real lolv2_synthetic
+python -m src.stats                         # -> results/significance.md
+python scripts/check_overlap.py             # LOL-v2 vs LOL-v1 duplicates
+```
+
+`weights/zerodce_last.pth` and `weights/zerodcepp_last.pth` are the epoch-200 models from
+`checkpoints/zerodce_official/last.pth` and `checkpoints/zerodcepp/last.pth`.
 
 ## Preliminary check (one image, CPU)
 
@@ -160,152 +176,207 @@ run's best, so the expected cost is small.)
 
 ## Results (runs of 2026-12-01/02, RTX 3060 Laptop GPU)
 
-All of E1–E6 ran with the hyperparameters in `config.yaml` (E6 on LOL-v2 only; the unpaired sets
-were not downloaded). `docs/run_log.md` has the timings, logs and every decision. Unless stated,
-numbers are on LOL eval15 (15 images); the references average output noise σ 1.88.
+All of E1–E6 ran with the hyperparameters in `config.yaml`. Added on 2026-12-02:
+- two published zero-reference baselines (SCI, RUAS);
+- a fully reference-free variant of the pipeline;
+- paired significance tests (`results/significance.md`).
+
+`docs/run_log.md` has timings, logs and decisions. Unless stated, numbers are on LOL eval15 (15
+images); the references average output noise σ 1.88 and brightness 0.451.
+
+**Test sets.**
+- **LOL eval15** (15 images): the main test set.
+- **LOL-v2 Synthetic test** (100 pairs): independent of LOL. No input or scene is shared
+  (`scripts/check_overlap.py`). This is the only true cross-dataset test.
+- **LOL-v2 Real_captured test** (100 pairs): **not independent.** 89 of its 100 low-light inputs
+  are pixel-identical to LOL-v1 images: 83 are in our training split, 3 in our validation split
+  and 3 in eval15. Every learned method here saw them during unsupervised training, including
+  the SCI and RUAS weights, which were also trained on LOL. I report it as an in-distribution
+  set; `results/benchmark/README.md` explains this. An earlier version of this section treated
+  it as cross-dataset, which was wrong.
+
+**Statistics.** Each comparison uses a two-sided Wilcoxon signed-rank test on per-image
+differences, with Holm correction over the 44 tests of each dataset. The comparisons were fixed
+in `src/stats.py` before running. "Significant" below means Holm-adjusted p < 0.05.
 
 ### Checkpoint selection: the first rule failed, and was replaced
 
 The first runs selected each denoiser checkpoint by the full validation N2N loss (with the final
-γ = 2). This chose **epoch 1** for E2, E3 and E4, giving barely trained denoisers. On eval15 the
-proposed model selected this way scores 17.24 dB / SSIM 0.554 / noise σ 8.19 (row
-`zerodce_noise_aware_n2nsel`), against 9.88 for no denoising at all. The cause: the denoiser
-starts as an exact identity mapping, and for an identity mapping the regularization term is
-zero, so early epochs score best.
+γ = 2). This chose **epoch 1** for E2, E3 and E4. The denoiser starts as an exact identity
+mapping, and for an identity mapping the loss's regularization term is zero, so early epochs
+always scored best.
 
 The rule is now the **validation reconstruction term alone** (`select_by: n2n_rec`). It is still
-reference-free, it is a held-out estimate of the Noise2Noise-type objective, and I fixed it
-before retraining. The three denoisers were retrained with identical settings. The new rule
-chose **epochs 30 (E2), 37 (E3) and 24 (E4)**. In all three, validation PSNR at that epoch is
-within 0.03 dB of its best over the run, and validation noise σ is 1.35–1.80. One caveat: the
-rule was *changed* after seeing the old one fail, although the new one never looks at a
-reference image. An earlier diagnostic using each run's last epoch
-(`results/diagnostic_last_epoch/`) gives nearly the same numbers, so the conclusions don't
-depend on the exact epoch.
+reference-free, and I fixed it before retraining. It chose epochs 30, 37 and 24, and validation
+PSNR at those epochs is within 0.03 dB of each run's best. On eval15, new vs old rule improves
+all four metrics significantly: +0.63 dB PSNR, +0.21 SSIM, +1.17 dB GT-mean PSNR, −0.12 LPIPS,
+better on 14–15 of 15 images. Caveat: the rule was changed after seeing the old one fail.
 
-| eval15 | PSNR | SSIM | GT-mean PSNR | LPIPS ↓ | Noise σ | CPU ms | GPU ms |
-|---|---|---|---|---|---|---|---|
-| zerodce | 16.88 | 0.525 | 20.47 | 0.389 | 9.88 | 285.5 | 15.4 |
-| zerodce_bilateral | 17.82 | 0.745 | 21.81 | 0.334 | 0.58 | 275.1 | – |
-| zerodce_n2n_nogain (E3) | 17.89 | 0.764 | 22.04 | 0.209 | 1.48 | 527.1 | 29.5 |
-| **zerodce_noise_aware (E2, proposed)** | 17.86 | 0.767 | 22.01 | 0.209 | 1.41 | 437.5 | 30.5 |
-| zerodce_noise_aware_n2nsel (old rule, epoch 1) | 17.24 | 0.554 | 20.85 | 0.330 | 8.19 | 428.4 | 29.5 |
-| zerodcepp_s4 (E1) | 18.46 | 0.558 | 21.15 | 0.343 | 8.35 | 17.5 | 5.5 |
-| **zerodcepp_noise_aware (E4, proposed fast)** | 19.23 | 0.767 | 22.43 | 0.208 | 1.20 | 242.1 | 25.9 |
+### Main results (eval15)
 
-CPU timings in this run are about 1.45× slower across the board than the first evaluation
-(Zero-DCE: 285 vs 195 ms), apparently because the PC was busier, so only ratios within a run
-are compared.
+| Method | PSNR | SSIM | GT-mean PSNR | LPIPS ↓ | Noise σ | Brightness | GPU ms | Params |
+|---|---|---|---|---|---|---|---|---|
+| Zero-DCE | 16.88 | 0.525 | 20.47 | 0.389 | 9.88 | 0.506 | 12.7 | 79,416 |
+| Zero-DCE + bilateral | 17.82 | 0.745 | 21.81 | 0.334 | 0.58 | 0.506 | – | 79,416 |
+| SCI (CVPR 2022, official weights) | 14.85 | 0.524 | 19.12 | 0.339 | 6.57 | 0.273 | 4.6 | 258 |
+| RUAS (CVPR 2021, official weights) | 16.45 | 0.502 | 18.66 | 0.270 | 6.54 | 0.371 | 14.3 | 3,438 |
+| **Proposed**: Zero-DCE + gain denoiser | 17.86 | 0.767 | 22.01 | 0.209 | 1.41 | 0.507 | 30.2 | 166,491 |
+| Same, no gain map (E3) | 17.89 | 0.764 | 22.04 | 0.209 | 1.48 | 0.507 | 29.9 | 165,195 |
+| Same, old selection rule (epoch 1) | 17.24 | 0.554 | 20.85 | 0.330 | 8.19 | 0.503 | – | 166,491 |
+| Zero-DCE++ (1/4 resolution) | 18.46 | 0.558 | 21.15 | 0.343 | 8.35 | 0.434 | 6.4 | 10,561 |
+| **Proposed fast**: Zero-DCE++ + gain denoiser | 19.23 | 0.767 | 22.43 | 0.208 | 1.20 | 0.435 | 21.8 | 97,636 |
+| Fully reference-free proposed | 15.84 | 0.748 | 21.08 | 0.229 | 1.65 | 0.567 | 30.0 | 166,491 |
+| Fully reference-free proposed fast | 15.18 | 0.729 | 19.14 | 0.238 | 1.88 | 0.556 | 21.6 | 97,636 |
+
+GPU times are from one run and vary by ±30% between runs. CPU times are in
+`results/results.md`; on the CPU, Zero-DCE++ at 1/4 resolution is about 16× faster than
+Zero-DCE in every run.
+
+### Comparison with published zero-reference methods (SCI, RUAS)
+
+**Setup.** `src/baselines.py` re-implements the inference networks of SCI and RUAS. On a LOL
+image it reproduces the official code's output exactly (maximum difference 0.0). The official
+checkpoints are downloaded by `scripts/fetch_baselines.py` from pinned commits, checked by
+SHA-256, and not redistributed. Their released weights come from these repositories' own
+training: SCI `medium.pt` mainly on LOL and LSRW, RUAS `lol.pt` on LOL. Neither repository says
+which LOL images were used, so they may include the eval15 inputs (without references).
+
+**eval15.** The proposed pipeline has better SSIM and LPIPS than both. Against SCI both
+differences are significant (+0.243 SSIM, −0.130 LPIPS); against RUAS only SSIM is (+0.266,
+15/15 images; LPIPS −0.061 is not after correction). PSNR differences are not significant: SCI
+and RUAS are much darker (brightness 0.27 and 0.37), which costs them on some images and not
+others. The fast pipeline is significantly better than RUAS on SSIM, GT-mean PSNR and LPIPS,
+and than SCI on SSIM and LPIPS.
+
+**LOL-v2 Synthetic (independent):**
+- **RUAS**: the proposed pipeline is significantly better on all four metrics (PSNR +1.97 dB,
+  SSIM +0.138, GT-mean +2.82 dB, LPIPS −0.101).
+- **SCI is the strongest competitor here.**
+  - The proposed pipeline is significantly better on GT-mean PSNR (+1.96 dB), but
+    **significantly worse on LPIPS** (0.263 vs 0.233, +0.030; better on only 35/100 images).
+  - PSNR and SSIM do not differ significantly.
+  - This set has little noise, and denoising costs texture. Plain Zero-DCE scores LPIPS 0.220,
+    better than both.
+
+**LOL-v2 Real (in-distribution).** The proposed pipeline is significantly better than SCI and
+RUAS on SSIM, GT-mean PSNR and LPIPS. SCI's PSNR (17.36 dB) is the highest of all methods there;
+its dark output happens to suit this set's darker references (0.369 vs 0.451 on eval15).
+
+**Overall:** on noisy real photos (eval15, LOL-v2 Real) the proposed pipeline beats both
+published methods on structural and perceptual quality. On clean synthetic images SCI is
+perceptually better.
 
 ### H1: learned denoiser vs the tuned bilateral filter — supported
 
-On eval15 the proposed pipeline equals the bilateral filter on PSNR: 17.86 vs 17.82 dB, a paired
-difference of +0.04 dB (SD 0.17), better on 7 of 15 images. It is better on the other metrics:
-- SSIM: 0.767 vs 0.745 (13 of 15 images).
-- GT-mean PSNR: 22.01 vs 21.81 (11 of 15).
-- LPIPS: 0.209 vs 0.334, better on **all 15 images**.
+| Proposed vs bilateral | PSNR | SSIM | GT-mean PSNR | LPIPS |
+|---|---|---|---|---|
+| eval15 | +0.04 dB (n.s.) | **+0.023** (13/15) | +0.20 dB (n.s., p 0.015 before correction) | **−0.126** (15/15) |
+| LOL-v2 Synthetic (independent) | **+0.07 dB** | **+0.085** (99/100) | **+0.41 dB** (98/100) | **−0.137** (100/100) |
+| LOL-v2 Real (in-distribution) | **−0.05 dB** (23/100) | **+0.026** | **+0.25 dB** | **−0.171** (100/100) |
 
-It keeps texture: output noise σ is 1.41, close to the references' 1.88, while the bilateral
-filter's 0.58 shows over-smoothing.
-
-The cross-dataset sets (E6, 100 images each, nothing tuned on them) agree:
-
-| | Real_captured: denoiser vs bilateral | Synthetic: denoiser vs bilateral |
-|---|---|---|
-| PSNR | 15.83 vs 15.88 dB (better on 23/100) | 15.38 vs 15.31 dB (64/100) |
-| GT-mean PSNR | 22.38 vs 22.13 (65/100) | 20.69 vs 20.29 (98/100) |
-| LPIPS | 0.243 vs 0.414 (**100/100**) | 0.263 vs 0.400 (**100/100**) |
-
-In short, the PSNR is the same, and the perceptual and structural quality is clearly better.
-
-One limit: LOL-v2 Synthetic has little noise (Zero-DCE's output σ is 2.51, the references'
-2.48). There, any denoising hurts LPIPS compared with no denoising: 0.263 for the denoiser
-(worse on 94 of 100 images) and 0.400 for the bilateral filter, against 0.220 for plain
-Zero-DCE. The learned denoiser removes some real texture when there is little noise to remove;
-the bilateral filter removes much more.
+Bold = significant after Holm correction. The PSNR is practically the same, within ±0.07 dB.
+SSIM and LPIPS are significantly better on all three test sets, and LPIPS is better on 215 of
+215 images. Output noise σ (eval15) is 1.41 against the references' 1.88; the bilateral filter's
+0.58 means over-smoothing. The bilateral filter's PSNR on these sets is no different, but it
+removes texture the learned denoiser keeps.
 
 ### H2: does the gain map help, most of all on the darkest images? — not supported
 
-The gain map makes no useful difference, and where there is a consistent sign it is slightly
-negative:
+Gain minus no-gain PSNR is −0.02 dB on eval15, −0.02 dB on LOL-v2 Real and −0.03 dB on LOL-v2
+Synthetic. These **small PSNR losses are statistically significant**: on eval15 (gain better on 2/15
+images), and on PSNR and GT-mean PSNR on both LOL-v2 sets. The exception is SSIM, which favours
+the gain map slightly on eval15 (+0.003, not significant) and on LOL-v2 Real (+0.002,
+significant). On LOL-v2 Synthetic all four metrics are significantly, but negligibly, worse with
+it. On the darkest images it is no better: −0.015 dB on eval15's darkest 5, −0.045 dB on LOL-v2
+Real's darkest 20.
 
-| Gain minus no gain | PSNR | Gain better on | LPIPS |
+So the gain map gives a consistent but negligible PSNR *loss*, a few hundredths of a dB. That rejects
+H2: it does not help, and it gives nothing extra where the curve amplified noise most. A
+possible explanation, not tested: the denoiser can read the noise level off the enhanced image
+itself, so the gain map adds no information.
+
+### H3: Zero-DCE++ speed and quality — speed supported; quality equal or better
+
+- **Speed.** At 1/4 resolution, Zero-DCE++ is about 16× faster than Zero-DCE on the CPU in all
+  three evaluation runs (14 vs 241 ms here), and 1.9–2.8× faster on the GPU. At full resolution
+  it is slower on the CPU, so the speed comes from the 1/4-resolution curve estimation.
+- **Quality.** It never loses significantly.
+  - eval15: LPIPS is better (−0.045, 15/15, significant); PSNR (+1.58 dB) is not significant.
+  - LOL-v2 Real: PSNR, SSIM and LPIPS are significantly better.
+  - LOL-v2 Synthetic (independent): no significant difference on any metric.
+  - The LOL validation split is lower (15.53 vs 16.08 dB).
+- **Fast pipeline.** Zero-DCE++ + denoiser is the best variant on eval15 (19.23 dB, LPIPS 0.208)
+  and faster than the Zero-DCE pipeline (21.8 vs 30.2 ms on the GPU, about half the CPU time).
+
+### Fully reference-free pipeline — feasible, at a measurable cost
+
+**The gap.** With the denoiser's new selection rule, the only references still used are in
+choosing the curve networks' epoch by validation PSNR: epoch 14 for Zero-DCE (from the base
+project) and epoch 5 for Zero-DCE++.
+
+**The fix.** Taking the last epoch (200, the fixed budget in config.yaml) needs no references,
+and I fixed that choice before evaluating it. I retrained the gain denoiser on each last-epoch
+curve network (`scripts/run_reference_free.ps1`; selected epochs 64 and 64).
+
+**Cost: the last-epoch curves over-brighten** (brightness 0.567 vs 0.451 for the references):
+
+| Fully reference-free vs PSNR-selected curves | eval15 | LOL-v2 Synthetic | LOL-v2 Real |
 |---|---|---|---|
-| eval15, all 15 | −0.02 dB (SD 0.02) | 2/15 | −0.001 (better on 11/15) |
-| eval15, 5 darkest (493, 778, 665, 23, 55) | −0.015 dB | 1/5 | +0.003 |
-| LOL-v2 Real, all 100 | −0.02 dB | 15/100 | +0.001 |
-| LOL-v2 Real, 20 darkest (input brightness 0.014–0.030) | −0.045 dB | 5/20 | ±0.000 |
-| LOL-v2 Synthetic, all 100 | −0.03 dB | 5/100 | +0.004 |
+| Zero-DCE pipeline, PSNR | −2.03 dB (n.s.) | **−1.78 dB** | **−1.88 dB** |
+| Zero-DCE pipeline, LPIPS | +0.020 (n.s.) | **+0.041** | **+0.022** |
 
-All of these are hundredths of a dB, far below what anyone could see. Also on eval15, SSIM is
-+0.003 (gain better on 14/15), noise σ 1.41 vs 1.48, and GT-mean PSNR −0.03 dB. The darkest
-images, where the gain map varies most, show no extra benefit; on LOL-v2 Real the small
-difference is in fact largest there.
+On the 15 eval15 images these are not significant after correction; on both 100-image sets
+they are.
 
-A possible explanation, not tested: a CNN can estimate noise strength from the enhanced image
-itself (noise is visible where the image is flat), so the gain map adds little information.
-The base project's first explanation, that pixels were amplified by different amounts, is
-true. But that amplification seems to be recoverable without being told.
+**Still better than the bilateral filter perceptually:** the fully reference-free pipeline has
+significantly better LPIPS than the bilateral filter on all three sets (eval15 −0.106, 15/15).
+Its PSNR is about 2 dB lower (significant on LOL-v2). Descriptively, on eval15 its LPIPS (0.229)
+and GT-mean PSNR (21.08) are also better than SCI's (0.339, 19.12) and RUAS's (0.270, 18.66);
+this comparison was not pre-specified.
 
-### H3: Zero-DCE++ is faster with no quality loss — speed supported, quality better than expected
+**For the report:** the method can run with no reference images at any step. Using references
+only to pick the curve network's epoch is worth about 2 dB PSNR, mostly through brightness.
 
-- **Speed.** At 1/4 resolution (`zerodcepp_s4`, 10,561 parameters), the curve network takes
-  17.5 vs 285.5 ms on the CPU (16×; 16.5× in the first run) and 5.5 vs 15.4 ms on the GPU
-  (1.9–2.8× across the two runs). At full resolution it is *slower* than Zero-DCE on the CPU
-  (411 ms), so the speed comes from the 1/4-resolution curves.
-- **Quality.** Equal or better than Zero-DCE: eval15 18.46 vs 16.88 dB, LPIPS 0.343 vs 0.389
-  (better on 15/15). LOL-v2 Real 16.34 vs 14.80 dB (72/100), LPIPS 0.363 vs 0.427 (99/100).
-  LOL-v2 Synthetic is level: 15.34 vs 15.31 dB, LPIPS 0.227 vs 0.220. Part of the gain is
-  brightness: Zero-DCE++ outputs are darker and closer to the references. Two caveats: it was
-  lower on the LOL validation split (15.53 vs 16.08 dB), and its checkpoint is from epoch 5
-  of 200 (best validation PSNR).
-- **Full fast pipeline.** Zero-DCE++ + denoiser (E4) is the best variant on eval15 (19.23 dB,
-  LPIPS 0.208) and on LOL-v2 Real (17.02 dB, LPIPS 0.240). It is faster than the Zero-DCE
-  pipeline: 242 vs 438 ms on the CPU, 25.9 vs 30.5 ms on the GPU. The denoiser itself now
-  dominates the run time. On LOL-v2 Synthetic it is slightly worse than the Zero-DCE pipeline
-  (LPIPS 0.284 vs 0.263).
+### H4: do the conclusions hold on data nothing was tuned on? — supported on LOL-v2 Synthetic
 
-### H4: do the conclusions hold on data nothing was tuned on? — supported on LOL-v2
+On the independent LOL-v2 Synthetic set:
+- H1 holds (all four metrics significantly better than the bilateral filter).
+- H2's negative result holds.
+- H3's speed result holds, with no significant quality difference.
+- The proposed pipeline beats RUAS on all metrics, but SCI has the better LOL-v2 Synthetic
+  LPIPS score (0.233 vs 0.263).
 
-Both LOL-v2 test sets (`results/benchmark/`) give the same verdicts as eval15:
-- H1 holds on both (same PSNR as the bilateral filter, LPIPS better on 100/100 images).
-- H2's null result holds on both.
-- H3 holds on Real and is neutral on Synthetic.
-
-The unpaired sets (DICM, LIME, MEF, NPE) were not tested.
+The unpaired sets (DICM, LIME, MEF, NPE) were not tested. LOL-v2 Real does not count here (see
+"Test sets").
 
 ### Comparison grid (`results/figures/comparison_grid.png`)
 
-Rows are images 1, 111, 23 and 748; columns are every method plus the reference.
-- **Histogram equalization and CLAHE** brighten strongly but come out almost grey.
-- **The Zero-DCE variants** have a blue-green cast compared with the warmer references. It is
-  clearest on 23.png, the darkest row, where every method is far from the warm reference
-  (11.5–17 dB).
-- **E=0.45** is visibly washed out.
+Rows are images 1, 111, 23 and 748; there are 22 columns.
+- **Histogram equalization and CLAHE** come out almost grey.
+- **The Zero-DCE variants** have a blue-green cast compared with the warm references.
+- **E=0.45** is washed out.
+- **SCI** is too dark on the dark scenes (23.png: 7.60 dB).
+- **RUAS** gives a warm tone. It matches 748.png's warm reference (21.27 dB, the best on that
+  row), but is very dark on 23.png (8.95 dB) and clips highlights on 1.png.
+- **The fully reference-free columns** are the brightest. They are best on the darkest image
+  (23.png: 17.87 dB / 0.787), but over-bright on 748.png.
 
 Zoomed in on the tiled wall of 748.png:
-- **Plain Zero-DCE and the old-rule denoiser** (`_n2nsel`) show coloured speckle.
-- **The bilateral filter** removes it, but flattens the tile lines too.
-- **The new gain and no-gain denoisers** are clean and keep the tile lines and the plant's
-  leaves.
-- **Zero-DCE++ + denoiser** is equally clean and slightly darker, closer to the reference.
+- **Plain Zero-DCE and the old-rule denoiser** show coloured speckle.
+- **The bilateral filter** flattens the tile lines.
+- **The gain and no-gain denoisers** are clean and keep the tile lines.
 
-At grid size, the gain and no-gain columns cannot be told apart, which fits H2. The
-Zero-DCE++ + denoiser column has the highest PSNR/SSIM on three of the four rows (1, 111, 748).
+At grid size the gain and no-gain columns cannot be told apart.
 
 ### Caveats
 
-- eval15 has 15 images, so differences of a few tenths of a dB are within the image-to-image
-  spread. The LOL-v2 sets (100 images each) are why per-image win counts are reported.
-- The clear-cut results are:
-  - LPIPS of the learned denoiser vs the bilateral filter (better on every image of all three
-    test sets);
-  - the selection-rule failure;
-  - the Zero-DCE++ speed-up;
-  - the absence of any gain-map benefit (H2).
-- The new selection rule was chosen after the old one failed (see above).
-- Zero-DCE++ uses an epoch-5 checkpoint, picked by validation PSNR as in the base project.
-- Unpaired cross-dataset tests are still open.
+- eval15 has 15 images. Several eval15 differences are not significant after correction even
+  where the 100-image sets agree, so the LOL-v2 Synthetic results carry most of the weight.
+- Results come from one training seed per model.
+- The denoiser selection rule was changed after the first one failed.
+- SCI and RUAS use the authors' released weights, which may have been trained on LOL images
+  including eval15 inputs. They were not retrained under our protocol.
+- The unpaired cross-dataset sets are still open.
 
 ## Threats to validity (for the report)
 
@@ -314,7 +385,13 @@ Zero-DCE++ + denoiser column has the highest PSNR/SSIM on three of the four rows
   colour noise survives. A wider sampling stride or a pixel-shuffle downsampling step
   (as in AP-BSN) are possible fixes.
 - **Small test set** (15 images in eval15): differences under about 1 dB are within the
-  image-to-image spread, which is why LOL-v2 (100 pairs) is included.
+  image-to-image spread, which is why LOL-v2 (100 pairs) is included. Only its Synthetic split
+  is independent: 89 of the 100 LOL-v2 Real test inputs are LOL-v1 images, most of them in our
+  training split (`scripts/check_overlap.py`).
+- **Test-set overlap for published baselines.** SCI's and RUAS's released weights were trained
+  on LOL (and, for SCI, LSRW) by their authors on unstated image lists. They may have seen the
+  eval15 inputs, though not their references.
+- **One training seed per model**: run-to-run variation of the denoisers is not measured.
 - **Noise σ cannot tell noise from texture**, so it is read together with LPIPS and the
   zoomed figures.
 

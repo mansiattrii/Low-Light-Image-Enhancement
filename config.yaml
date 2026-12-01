@@ -128,6 +128,36 @@ evaluation:
       denoiser: weights/denoiser_pp.pth
       settings: "Zero-DCE++ (1/4) + gain-conditioned N2N denoiser (proposed, fast)"
       run_dir: checkpoints/noise_aware_pp_rec
+    # Published zero-reference baselines (official weights; python scripts/fetch_baselines.py).
+    sci:
+      baseline: sci
+      weights: data/baselines/sci_medium.pt
+      settings: "SCI (CVPR 2022), official medium.pt (trained mainly on LOL and LSRW)"
+    ruas:
+      baseline: ruas
+      weights: data/baselines/ruas_lol.pt
+      settings: "RUAS (CVPR 2021), official lol.pt (3 IEM stages + NRM denoiser)"
+    # Fully reference-free pipelines: last-epoch curve networks (no validation PSNR anywhere).
+    zerodce_last:
+      weights: weights/zerodce_last.pth
+      settings: "Zero-DCE, last epoch (200) instead of best validation PSNR"
+    zerodcepp_last_s4:
+      weights: weights/zerodcepp_last.pth
+      arch: dce++
+      scale_factor: 4
+      settings: "Zero-DCE++ (1/4), last epoch (200)"
+    zerodce_last_noise_aware:
+      weights: weights/zerodce_last.pth
+      denoiser: weights/denoiser_rf.pth
+      settings: "Fully reference-free: Zero-DCE last epoch + gain denoiser (n2n_rec)"
+      run_dir: checkpoints/noise_aware_rf
+    zerodcepp_last_noise_aware:
+      weights: weights/zerodcepp_last.pth
+      arch: dce++
+      scale_factor: 4
+      denoiser: weights/denoiser_pp_rf.pth
+      settings: "Fully reference-free, fast: Zero-DCE++ (1/4) last epoch + gain denoiser"
+      run_dir: checkpoints/noise_aware_pp_rf
   figure_images: [1.png, 111.png, 23.png, 748.png]
 
 # Cross-dataset evaluation (python -m src.benchmark). Download the datasets into data/;
@@ -137,7 +167,9 @@ benchmark:
   max_side: 1200          # unpaired photos are up to 3000 px; limit for comparable timing
   datasets:
     lolv2_real:
-      label: LOL-v2 Real_captured test (100 pairs)
+      # 89 of the 100 inputs are LOL-v1 images (83 in our training split): in-distribution, not
+      # cross-dataset (python scripts/check_overlap.py).
+      label: LOL-v2 Real_captured test (100 pairs; 89 inputs are LOL-v1 images)
       low: data/LOL-v2/Real_captured/Test/Low
       high: data/LOL-v2/Real_captured/Test/Normal
     lolv2_synthetic:

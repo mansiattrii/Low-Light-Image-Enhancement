@@ -1,13 +1,14 @@
-﻿.\.venv\Scripts\python.exe : 
-At line:1 char:316
-+ ... 0=Get-Date; .\.venv\Scripts\python.exe -u -m src.evaluate 2>&1 | Out- ...
-+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+﻿START 12/02/2026 03:08:23
+python.exe : 
+At line:1 char:653
++ ... le -Encoding utf8 $log; & $py -u @($s[1..($s.Length-1)]) 2>&1 | Out-F ...
++                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
 Loading images:   0%|          | 0/15 [00:00<?, ?it/s]
-Loading images:  60%|██████    | 9/15 [00:00<00:00, 84.88it/s]
-Loading images: 100%|██████████| 15/15 [00:00<00:00, 86.99it/s]
+Loading images:  53%|█████▎    | 8/15 [00:00<00:00, 77.18it/s]
+Loading images: 100%|██████████| 15/15 [00:00<00:00, 80.68it/s]
 C:\Projects\Low-Light-Image-Enhancement\.venv\Lib\site-packages\torchvision\models\_utils.py:207: UserWarning: The 
 parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
   warnings.warn(
@@ -17,33 +18,46 @@ The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1
 `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
   warnings.warn(msg)
 
-Evaluating:   0%|          | 0/14 [00:00<?, ?it/s]
-Evaluating:   7%|▋         | 1/14 [00:06<01:19,  6.08s/it]
-Evaluating:  14%|█▍        | 2/14 [00:12<01:15,  6.27s/it]
-Evaluating:  21%|██▏       | 3/14 [00:18<01:09,  6.36s/it]
-Evaluating:  29%|██▊       | 4/14 [00:25<01:03,  6.31s/it]
-Evaluating:  36%|███▌      | 5/14 [00:45<01:43, 11.48s/it]
-Evaluating:  43%|████▎     | 6/14 [01:05<01:53, 14.18s/it]
-Evaluating:  50%|█████     | 7/14 [01:24<01:50, 15.84s/it]
-Evaluating:  57%|█████▋    | 8/14 [01:43<01:40, 16.74s/it]
-Evaluating:  64%|██████▍   | 9/14 [02:09<01:38, 19.66s/it]
-Evaluating:  71%|███████▏  | 10/14 [02:15<01:02, 15.63s/it]
-Evaluating:  79%|███████▊  | 11/14 [02:48<01:02, 20.70s/it]
-Evaluating:  86%|████████▌ | 12/14 [03:15<00:45, 22.63s/it]
-Evaluating:  93%|█████████▎| 13/14 [03:41<00:23, 23.81s/it]
-Evaluating: 100%|██████████| 14/14 [04:00<00:00, 22.20s/it]
-Evaluating: 100%|██████████| 14/14 [04:00<00:00, 17.15s/it]
+Evaluating:   0%|          | 0/20 [00:00<?, ?it/s]
+Evaluating:   5%|▌         | 1/20 [00:04<01:32,  4.88s/it]
+Evaluating:  10%|█         | 2/20 [00:09<01:30,  5.02s/it]
+Evaluating:  15%|█▌        | 3/20 [00:14<01:23,  4.93s/it]
+Evaluating:  20%|██        | 4/20 [00:19<01:18,  4.90s/it]
+Evaluating:  25%|██▌       | 5/20 [00:36<02:20,  9.37s/it]
+Evaluating:  30%|███       | 6/20 [00:54<02:48, 12.02s/it]
+Evaluating:  35%|███▌      | 7/20 [01:11<02:58, 13.71s/it]
+Evaluating:  40%|████      | 8/20 [01:27<02:54, 14.58s/it]
+Evaluating:  45%|████▌     | 9/20 [01:50<03:09, 17.21s/it]
+Evaluating:  50%|█████     | 10/20 [01:56<02:16, 13.66s/it]
+Evaluating:  55%|█████▌    | 11/20 [02:24<02:43, 18.19s/it]
+Evaluating:  60%|██████    | 12/20 [02:53<02:51, 21.42s/it]
+Evaluating:  65%|██████▌   | 13/20 [03:22<02:45, 23.71s/it]
+Evaluating:  70%|███████   | 14/20 [03:39<02:10, 21.68s/it]
+Evaluating:  75%|███████▌  | 15/20 [03:44<01:23, 16.71s/it]
+Evaluating:  80%|████████  | 16/20 [03:55<00:59, 14.90s/it]
+Evaluating:  85%|████████▌ | 17/20 [04:13<00:47, 15.68s/it]
+Evaluating:  90%|█████████ | 18/20 [04:18<00:25, 12.69s/it]
+Evaluating:  95%|█████████▌| 19/20 [04:47<00:17, 17.55s/it]
+Evaluating: 100%|██████████| 20/20 [05:04<00:00, 17.32s/it]
+Evaluating: 100%|██████████| 20/20 [05:04<00:00, 15.22s/it]
 input (no enhancement)   PSNR   7.77  SSIM 0.195  brightness 0.059      0.0 ms
-gamma                    PSNR  16.87  SSIM 0.634  brightness 0.437      9.0 ms
-hist_eq                  PSNR  14.24  SSIM 0.419  brightness 0.512      6.8 ms
-clahe                    PSNR  14.20  SSIM 0.392  brightness 0.467      7.0 ms
-zerodce                  PSNR  16.88  SSIM 0.525  brightness 0.506    285.5 ms
-zerodce_paper            PSNR  16.64  SSIM 0.544  brightness 0.492    271.8 ms
-zerodce_paper_e045       PSNR  14.47  SSIM 0.469  brightness 0.416    268.4 ms
-zerodce_bilateral        PSNR  17.82  SSIM 0.745  brightness 0.506    275.1 ms
-zerodcepp                PSNR  18.60  SSIM 0.561  brightness 0.438    411.0 ms
-zerodcepp_s4             PSNR  18.46  SSIM 0.558  brightness 0.434     17.5 ms
-zerodce_n2n_nogain       PSNR  17.89  SSIM 0.764  brightness 0.507    527.1 ms
-zerodce_noise_aware      PSNR  17.86  SSIM 0.767  brightness 0.507    437.5 ms
-zerodce_noise_aware_n2nsel PSNR  17.24  SSIM 0.554  brightness 0.503    428.4 ms
-zerodcepp_noise_aware    PSNR  19.23  SSIM 0.767  brightness 0.435    242.1 ms
+gamma                    PSNR  16.87  SSIM 0.634  brightness 0.437      8.1 ms
+hist_eq                  PSNR  14.24  SSIM 0.419  brightness 0.512      5.0 ms
+clahe                    PSNR  14.20  SSIM 0.392  brightness 0.467      5.7 ms
+zerodce                  PSNR  16.88  SSIM 0.525  brightness 0.506    241.1 ms
+zerodce_paper            PSNR  16.64  SSIM 0.544  brightness 0.492    241.8 ms
+zerodce_paper_e045       PSNR  14.47  SSIM 0.469  brightness 0.416    245.4 ms
+zerodce_bilateral        PSNR  17.82  SSIM 0.745  brightness 0.506    249.4 ms
+zerodcepp                PSNR  18.60  SSIM 0.561  brightness 0.438    357.5 ms
+zerodcepp_s4             PSNR  18.46  SSIM 0.558  brightness 0.434     14.3 ms
+zerodce_n2n_nogain       PSNR  17.89  SSIM 0.764  brightness 0.507    474.7 ms
+zerodce_noise_aware      PSNR  17.86  SSIM 0.767  brightness 0.507    478.5 ms
+zerodce_noise_aware_n2nsel PSNR  17.24  SSIM 0.554  brightness 0.503    481.4 ms
+zerodcepp_noise_aware    PSNR  19.23  SSIM 0.767  brightness 0.435    235.5 ms
+sci                      PSNR  14.85  SSIM 0.524  brightness 0.273      6.9 ms
+ruas                     PSNR  16.45  SSIM 0.502  brightness 0.371    106.5 ms
+zerodce_last             PSNR  14.87  SSIM 0.504  brightness 0.567    243.4 ms
+zerodcepp_last_s4        PSNR  14.13  SSIM 0.486  brightness 0.556     14.5 ms
+zerodce_last_noise_aware PSNR  15.84  SSIM 0.748  brightness 0.567    477.4 ms
+zerodcepp_last_noise_aware PSNR  15.18  SSIM 0.729  brightness 0.556    236.2 ms
+END 12/02/2026 03:13:34 exit=0 elapsed_min=5.2

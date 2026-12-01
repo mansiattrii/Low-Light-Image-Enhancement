@@ -29,6 +29,8 @@ weights/*
 !weights/zerodce_e045.pth
 !weights/zerodce_paper.pth
 !weights/zerodcepp.pth
+!weights/zerodce_last.pth
+!weights/zerodcepp_last.pth
 !weights/denoiser*.pth
 
 # OS / editor
