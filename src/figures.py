@@ -1,4 +1,4 @@
-"""Qualitative figures: comparison grid, failure cases, training curves and own photos.
+"""Qualitative figures: comparison grids, failure cases, training curves and own photos.
 
 Usage:
     python -m src.figures --config config.yaml
@@ -15,6 +15,7 @@ from typing import Any
 import numpy as np
 import torch
 from matplotlib.figure import Figure
+from matplotlib.patches import Rectangle
 
 from src.config import load_config
 from src.data import IMAGE_EXTENSIONS, list_pairs, load_pair, read_image
@@ -71,6 +72,73 @@ def comparison_grid(config: dict[str, Any], out_path: Path) -> None:
     fig.suptitle("eval15 comparison (caption: PSNR / SSIM against the reference)", fontsize=11)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=110)
+
+
+def load_per_image(path: str | Path) -> dict[tuple[str, str], dict[str, str]]:
+    """Per-image evaluation rows keyed by (method, image)."""
+    with open(path, encoding="utf-8") as f:
+        return {(r["method"], r["image"]): r for r in csv.DictReader(f)}
+
+
+def metric_caption(rows: dict[tuple[str, str], dict[str, str]], method: str, image: str) -> str:
+    """'PSNR dB / SSIM / LPIPS' for one method on one image, or '' if it was not evaluated."""
+    row = rows.get((method, image))
+    if row is None:
+        return ""
+    psnr, ssim, lpips = (float(row[k]) for k in ("psnr", "ssim", "lpips"))
+    return f"{psnr:.2f} dB / {ssim:.3f} / LPIPS {lpips:.3f}"
+
+
+def display_gain(low: np.ndarray, high: np.ndarray) -> float:
+    """Factor that brings the dark input to the reference's mean brightness (display only)."""
+    mean = float(low.mean())
+    return round(float(high.mean()) / mean, 1) if mean > 0 else 1.0
+
+
+def compact_comparison(config: dict[str, Any], out_path: Path) -> None:
+    """Few methods, full images plus zoomed crops of the region where Zero-DCE amplified noise most.
+
+    Captions are PSNR / SSIM / LPIPS from results_per_image.csv (python -m src.evaluate).
+    """
+    from src.denoise import noisiest_window  # src.denoise imports this module
+
+    fcfg = config["evaluation"]["compact_figure"]
+    labels: dict[str, str] = fcfg["methods"]
+    size = fcfg["crop"]
+    methods = {m.name: m for m in build_methods(config)}
+    rows = load_per_image(Path(config["paths"]["results_dir"]) / "results_per_image.csv")
+    by_name = {p.name: p for p in list_pairs(config["paths"]["data_root"], "eval15")}
+    names = fcfg["images"]
+    cols = len(labels) + 2
+
+    fig = Figure(figsize=(2.5 * cols, 3.9 * len(names) + 0.4), layout="constrained")
+    axes = fig.subplots(2 * len(names), cols, squeeze=False)
+    for i, name in enumerate(names):
+        low, high = load_pair(by_name[name])
+        gain = display_gain(low, high)
+        images = [np.clip(low * gain, 0.0, 1.0)]
+        images += [methods[m].enhance(low) for m in labels]
+        images.append(high)
+        y, x = noisiest_window(images[1], high, size)
+        titles = [f"Input (×{gain:g} for display)", *labels.values(), "Reference"]
+        captions = ["", *(metric_caption(rows, m, name) for m in labels), ""]
+        full, zoom = axes[2 * i], axes[2 * i + 1]
+        for col, (image, title, caption) in enumerate(zip(images, titles, captions, strict=True)):
+            _show(full[col], image, title)
+            full[col].add_patch(
+                Rectangle((x, y), size, size, fill=False, edgecolor="#e8a33d", linewidth=1.5)
+            )
+            crop = image[y : y + size, x : x + size]
+            _show(zoom[col], crop, None, caption, interpolation="nearest")
+        full[0].set_ylabel(name, fontsize=10)
+        zoom[0].set_ylabel("zoomed crop", fontsize=9, color=TEXT_MUTED)
+    fig.suptitle(
+        "eval15: full images (top) and the boxed region zoomed (bottom); "
+        "caption: PSNR / SSIM / LPIPS of the full image",
+        fontsize=11,
+    )
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=150)
 
 
 def failure_cases(config: dict[str, Any], out_path: Path) -> list[dict[str, Any]]:
@@ -198,6 +266,8 @@ def main() -> None:
     figures = Path(config["paths"]["results_dir"]) / "figures"
 
     comparison_grid(config, figures / "comparison_grid.png")
+    if config["evaluation"].get("compact_figure"):
+        compact_comparison(config, figures / "comparison_compact.png")
     for case in failure_cases(config, figures / "failure_cases.png"):
         print(f"Worst for {case['method']}: {case['image']} ({float(case['psnr']):.2f} dB)")
     if checkpoint_comparison(config, figures / "checkpoint_comparison.png"):

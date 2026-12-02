@@ -159,6 +159,15 @@ evaluation:
       settings: "Fully reference-free, fast: Zero-DCE++ (1/4) last epoch + gain denoiser"
       run_dir: checkpoints/noise_aware_pp_rf
   figure_images: [1.png, 111.png, 23.png, 748.png]
+  # Report figure: few methods, full images and zoomed crops (python -m src.figures).
+  compact_figure:
+    images: [665.png, 748.png]
+    crop: 120
+    methods:
+      zerodce: Zero-DCE
+      zerodce_bilateral: Zero-DCE + bilateral
+      sci: SCI (CVPR 2022)
+      zerodce_noise_aware: Proposed
 
 # Cross-dataset evaluation (python -m src.benchmark). Download the datasets into data/;
 # datasets that are not found are skipped. Nothing is tuned on them.

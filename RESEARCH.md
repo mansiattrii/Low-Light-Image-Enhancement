@@ -349,6 +349,20 @@ On the independent LOL-v2 Synthetic set:
 The unpaired sets (DICM, LIME, MEF, NPE) were not tested. LOL-v2 Real does not count here (see
 "Test sets").
 
+### Compact comparison (`results/figures/comparison_compact.png`)
+
+This is the figure to use in reports and slides. It shows Zero-DCE, Zero-DCE + bilateral, SCI
+and the proposed pipeline on 665.png (the noisiest eval15 image) and 748.png, as full images
+plus a zoomed crop. The crop is placed automatically where Zero-DCE's local noise exceeds the
+reference's the most (`noisiest_window`), so it is not hand-picked.
+- **Zero-DCE** turns the dark floor into coloured grain.
+- **The bilateral filter** removes the grain but smears the edges.
+- **SCI** stays dark (9.75 dB on 665.png).
+- **The proposed pipeline** removes most of the grain and keeps the edges (LPIPS 0.318 vs 0.489
+  for the bilateral filter on 665.png, 0.185 vs 0.363 on 748.png).
+- **Limits:** some grain is left on the 748.png floor, every method loses the real carpet
+  texture in the 665.png reference, and SCI's warmer tone gives it the higher PSNR on 748.png.
+
 ### Comparison grid (`results/figures/comparison_grid.png`)
 
 Rows are images 1, 111, 23 and 748; there are 22 columns.

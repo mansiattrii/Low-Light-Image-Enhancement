@@ -226,3 +226,15 @@ Not done: the unpaired sets (DICM/LIME/MEF/NPE), E7, and multiple seeds.
   and uncommitted. `ruff` reports 423 findings in `report/*.py`. If that report quotes the
   earlier results, note the corrections above (H4 and LOL-v2 Real, the new baselines and the
   significance tests).
+
+## 2026-12-02: compact report figure and report update
+
+- `src/figures.py`: added `compact_comparison` (config `evaluation.compact_figure`), which
+  writes `results/figures/comparison_compact.png`. It has 4 methods, full images plus zoomed
+  crops, and captions with PSNR / SSIM / LPIPS from `results_per_image.csv`. The crop position
+  comes from `noisiest_window`. The 22-column `comparison_grid.png` is too wide to read in a
+  report. Tests: `tests/test_figures.py` (146 passed in total).
+- Report (`report/build_report.py`, still untracked, and the Google Doc): Section 5.15 now opens
+  with this figure as Figure 5.8 and a paragraph on it. The full grid and the failure cases
+  became Figures 5.9 and 5.10. The report already reflected commit a0d181f (SCI/RUAS, the
+  significance tests, the reference-free pipeline, and LOL-v2 Real as in-distribution).
